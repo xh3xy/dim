@@ -1,0 +1,12 @@
+# Auxiliary Futo Backups Kysely migration metadata; not required for core Immich replacement.
+from dim.config import config
+from django.db import models
+
+
+class FutoBackupsKyselyMigrationsLock(models.Model):
+    id = models.CharField(primary_key=True, max_length=255)
+    is_locked = models.IntegerField()
+
+    class Meta:
+        managed = config.db_managed
+        db_table = 'futo_backups_kysely_migrations_lock'
