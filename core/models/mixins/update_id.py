@@ -3,10 +3,7 @@ import uuid
 
 
 class UpdateIdMixin(models.Model):
-    update_id = models.UUIDField(
-        default=uuid.uuid7,
-        db_column='updateId',
-    )
+    update_id = models.UUIDField(default=uuid.uuid7)
 
     class Meta:
         abstract = True

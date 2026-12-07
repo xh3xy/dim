@@ -1,7 +1,6 @@
 from core.enums.db_enums import DBVideoCodec
 from core.models.mixins import UuidPrimaryMixin, CreatedAtMixin
 from core.models.video_stream_session import VideoStreamSession
-from dim.config import config
 from django.db import models
 
 class VideoStreamVariant(UuidPrimaryMixin, CreatedAtMixin):
@@ -9,7 +8,6 @@ class VideoStreamVariant(UuidPrimaryMixin, CreatedAtMixin):
     session = models.ForeignKey(
         VideoStreamSession,
         on_delete=models.CASCADE,
-        db_column='sessionId',
     )
     # created_at - Inherited
     bitrate = models.IntegerField()
@@ -17,8 +15,6 @@ class VideoStreamVariant(UuidPrimaryMixin, CreatedAtMixin):
     resolution = models.SmallIntegerField()
 
     class Meta:
-        managed = config.db_managed
-        db_table = 'video_stream_variant'
         constraints = [
             models.UniqueConstraint(
                 fields=('session', 'bitrate', 'resolution', 'codec'),

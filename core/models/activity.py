@@ -5,7 +5,6 @@ from core.models.mixins import UuidPrimaryMixin
 from core.models.album_asset import AlbumAsset
 from core.models.asset import Asset
 from core.models.user import User
-from dim.config import config
 from django.db import models
 from django.db.models import Q
 
@@ -16,26 +15,21 @@ class Activity(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     album = models.ForeignKey(
         AlbumAsset,
         models.CASCADE,
-        db_column='albumId',
     )
     user = models.ForeignKey(
         User,
         models.CASCADE,
-        db_column='userId',
     )
     asset = models.ForeignKey(
         Asset,
         models.CASCADE,
-        db_column='assetId',
         null=True,
     )
     comment = models.TextField(null=True)
-    is_liked = models.BooleanField(default=False, db_column='isLiked')
+    is_liked = models.BooleanField(default=False)
     # update_id - Inherited
 
     class Meta:
-        managed = config.db_managed
-        db_table = 'activity'
         constraints = [
             #! TODO: Missing ForeignKeyConstraint class!!
             models.UniqueConstraint(

@@ -4,7 +4,6 @@ from core.models.mixins import CreatedAtMixin
 from core.models.mixins import UpdatedAtMixin
 from core.models.mixins import UpdateIdMixin
 from core.models.user import User
-from dim.config import config
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
@@ -15,22 +14,18 @@ class AlbumUser(UpdateIdMixin, UpdatedAtMixin, CreatedAtMixin):
     album = models.ForeignKey(
         Album,
         models.CASCADE,
-        db_column='albumId',
     )
     user = models.ForeignKey(
         User,
         models.CASCADE,
-        db_column='userId',
     )
     role = models.TextField(choices=AlbumUserRole.choices, default=AlbumUserRole.EDITOR)
-    create_id = models.UUIDField(default=uuid.uuid7, db_column='createId')
+    create_id = models.UUIDField(default=uuid.uuid7)
     # created_at - Inherited
     # update_id - Inherited
     # updated_at - Inherited
 
     class Meta:
-        managed = config.db_managed
-        db_table = 'album_user'
         constraints = [
             models.UniqueConstraint(
                 fields=['album'],
@@ -41,13 +36,10 @@ class AlbumUser(UpdateIdMixin, UpdatedAtMixin, CreatedAtMixin):
 
 class AlbumUserAudit(models.Model):
     id = models.UUIDField(default=uuid.uuid7, primary_key=True)
-    album_id = models.UUIDField(db_column='albumId')
-    user_id = models.UUIDField(db_column='userId')
-    deleted_at = models.DateTimeField(auto_now_add=True, db_column='deletedAt')
+    album_id = models.UUIDField()
+    user_id = models.UUIDField()
+    deleted_at = models.DateTimeField(auto_now_add=True)
 
-    class Meta:
-        managed = config.db_managed
-        db_table = 'album_user_audit'
 
 @receiver(post_delete, sender=AlbumUser)
 def album_user__delete__create_audit(sender, instance, **kwargs):

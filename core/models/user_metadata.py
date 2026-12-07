@@ -1,7 +1,6 @@
 from core.models.user import User
 from core.models.mixins import UpdatedAtMixin
 from core.models.mixins import UpdateIdMixin
-from dim.config import config
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.signals import post_delete
@@ -17,16 +16,12 @@ class UserMetadata(UpdateIdMixin, UpdatedAtMixin):
     user = models.ForeignKey(
         User,
         models.CASCADE,
-        db_column='userId',
     )
     key = models.CharField()
     value = models.JSONField(validators=[validate_user_metadata_value])
     # update_id - Inherited
     # updated_at - Inherited
 
-    class Meta:
-        managed = config.db_managed
-        db_table = 'user_metadata'
 
 @receiver(post_delete, sender=UserMetadata)
 def user_metadata_delete_audit(sender, instance, **kwargs):

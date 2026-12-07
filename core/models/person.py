@@ -4,49 +4,44 @@ from core.models.mixins import UpdatedAtMixin
 from core.models.mixins import UpdateIdMixin
 from core.models.user import User
 from core.models.person_group import PersonGroup
-from dim.config import config
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.indexes import OpClass
 from django.db import models
 
-class CurrentDate(models.Func):
-    template = 'CURRENT_DATE'
-    output_field = models.DateField()
+#TODO: Check later
+# class CurrentDate(models.Func):
+#     template = 'CURRENT_DATE'
+#     output_field = models.DateField()
 
 class Person(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     pk = models.CompositePrimaryKey('owner_id', 'person_group_id')
     owner = models.ForeignKey(
         User,
         models.CASCADE,
-        db_column='ownerId',
     )
     person_group = models.ForeignKey(
         PersonGroup,
         models.CASCADE,
-        db_column='personGroupId',
     )
     # created_at - Inherited
     # updated_at - Inherited
     name = models.CharField(default='')
-    thumbnail_path = models.CharField(default='', db_column='thumbnailPath')
-    is_hidden = models.BooleanField(default=False, db_column='isHidden')
-    birth_date = models.DateField(null=True, db_column='birthDate')
+    thumbnail_path = models.CharField(default='')
+    is_hidden = models.BooleanField(default=False)
+    birth_date = models.DateField(null=True)
     face_asset = models.ForeignKey(
         AssetFace,
         models.SET_NULL,
-        null=True,
-        db_column='faceAssetId',
+        null=True
     )
-    is_favorite = models.BooleanField(default=False, db_column='isFavorite')
+    is_favorite = models.BooleanField(default=False)
     color = models.CharField(null=True)
     # update_id - Inherited
 
-    class Meta:
-        managed = config.db_managed
-        db_table = 'person'
-        constraints = [
-            models.CheckConstraint(
-                condition=models.Q(birth_date__lte=CurrentDate()) | models.Q(birth_date__isnull=True),
-                name='person_birthDate_chk',
-            ),
-        ]
+    # class Meta:
+    #     constraints = [
+    #         models.CheckConstraint(
+    #             condition=models.Q(birth_date__lte=CurrentDate()) | models.Q(birth_date__isnull=True),
+    #             name='person_birthDate_chk',
+    #         ),
+    #     ]

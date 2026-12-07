@@ -15,7 +15,6 @@ class Config(BaseSettings):
     db_password: SecretStr
     db_host: str
     db_port: str = '5432'
-    db_managed: bool = True
     secret_key: SecretStr = Field(
         default_factory=lambda: SecretStr(secrets.token_urlsafe(64))
     )
