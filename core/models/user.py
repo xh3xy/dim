@@ -1,15 +1,16 @@
 from core.enums.user_avatar_color import UserAvatarColor
 from core.enums.user_status import UserStatus
+from core.models.cluster_group import ClusterGroup
 from core.models.mixins import CreatedAtMixin
 from core.models.mixins import UuidPrimaryMixin
 from core.models.mixins import UpdatedAtMixin
 from core.models.mixins.update_id import UpdateIdMixin
-from core.models.cluster_group import ClusterGroup
-from core.utils.storage import detect_media_location
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.utils import timezone
+import uuid
+
 
 class User(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     # id - Inherited
@@ -38,8 +39,12 @@ class User(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     )
 
 
+class UserAudit(models.Model):
+    id = models.UUIDField(default=uuid.uuid7, primary_key=True)
+    user_id = models.UUIDField()
+    deleted_at = models.DateTimeField(auto_now_add=True)
+
+
 @receiver(post_delete, sender=User)
 def user_delete_audit(sender, instance, **kwargs):
-    from core.models.user_audit import UserAudit
-
     UserAudit.objects.create(user_id=instance.id)

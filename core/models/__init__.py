@@ -65,7 +65,6 @@ from .tag import *
 from .tag_asset import *
 from .tag_closure import *
 from .user import *
-from .user_audit import *
 from .user_metadata import *
 from .user_metadata_audit import *
 from .version_history import *
