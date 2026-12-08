@@ -1,5 +1,5 @@
 from core.api.server import server_router
-from core.costants import SERVER_VERSION
+from core.constants import SERVER_VERSION
 from core.enums.permission import Permission
 from core.schemas.server import ServerApkLinksSchema
 from core.services.auth import authenticate

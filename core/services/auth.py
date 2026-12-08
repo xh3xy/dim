@@ -1,4 +1,4 @@
-from core.costants import LOGIN_URL
+from core.constants import LOGIN_URL
 from core.enums import AuthType
 from core.enums import ImmichCookie
 from core.enums import ImmichHeader
