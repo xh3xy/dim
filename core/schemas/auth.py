@@ -1,8 +1,8 @@
 from core.enums import Permission
 from core.enums import UserMetadataKey
 from core.models import User
-from core.models import UserMetadata
 from core.schemas.onboarding import OnboardingSchema
+from django.http import HttpRequest
 from ninja import Schema
 from uuid import UUID
 
@@ -83,7 +83,7 @@ class SignUpSchema(Schema):
 def map_login_response(entity: User, accessToken: str) -> LoginResponseSchema:
     onboarding_metadata: OnboardingSchema | None = None
 
-    for metadata in entity.metadata: # pyright: ignore[reportAttributeAccessIssue]
+    for metadata in entity.metadata.all(): # pyright: ignore[reportAttributeAccessIssue]
         if metadata.key == UserMetadataKey.ONBOARDING:
             onboarding_metadata = metadata.value
 

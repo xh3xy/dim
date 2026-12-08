@@ -58,7 +58,7 @@ def map_user(user: User) -> UserResponseSchema:
 def map_admin_user(user: User):
     license: UserLicenseSchema | None = None
 
-    for metadata in user.metadata: # pyright: ignore[reportAttributeAccessIssue]
+    for metadata in user.metadata.all(): # pyright: ignore[reportAttributeAccessIssue]
         if metadata.key == UserMetadataKey.LICENSE:
             license = metadata.value
 
