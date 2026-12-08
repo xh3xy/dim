@@ -1,16 +1,14 @@
-from ninja import Schema
-from core.models import ApiKey
-from core.models import Session
 from core.enums.permission import Permission
-from datetime import datetime
+from ninja import Schema
 from uuid import UUID
 
-class AuthApiKeyDto(Schema):
+
+class AuthApiKeySchema(Schema):
     id: UUID
     permissions: list[Permission]
 
 
-class AuthUserDto(Schema):
+class AuthUserSchema(Schema):
     id: UUID
     is_admin: bool
     name: str
@@ -19,7 +17,7 @@ class AuthUserDto(Schema):
     quota_size_in_bytes: int | None
 
 
-class AuthSessionDto(Schema):
+class AuthSessionSchema(Schema):
     id: UUID
     has_elevated_permission: bool
 
@@ -35,8 +33,14 @@ class AuthSessionDto(Schema):
 #     # password
 
 
-class AuthDto(Schema):
-    user: AuthUserDto
-    api_key: AuthApiKeyDto | None = None
+class AuthSchema(Schema):
+    user: AuthUserSchema
+    api_key: AuthApiKeySchema | None = None
     # shared_link
-    session: AuthSessionDto | None = None
+    session: AuthSessionSchema | None = None
+
+
+class SignUpSchema(Schema):
+    email: str
+    name: str
+    password: str

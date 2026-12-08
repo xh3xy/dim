@@ -1,29 +1,29 @@
 from core.enums.immich_cookie import ImmichCookie
 from core.enums.immich_header import ImmichHeader
 from core.enums.immich_query import ImmichQuery
+from core.enums.permission import Permission
+from core.repositories.api_key import get_key
 from core.repositories.crypto import hash_sha256
 from core.repositories.session import get_by_token
+from core.repositories.user import has_admin
+from core.schemas.auth import AuthSchema, AuthUserSchema, AuthSessionSchema, AuthApiKeySchema
+from core.utils.access import is_granted
 from core.utils.request import get_user_agent_details
 from datetime import timedelta
+from dim.config import config
 from django.http import HttpRequest
 from django.http.request import HttpHeaders
 from django.utils import timezone
 from ninja.errors import HttpError
-from core.dtos.auth import AuthDto, AuthUserDto, AuthSessionDto, AuthApiKeyDto
-from core.enums.permission import Permission
 from loguru import logger
-from core.repositories.api_key import get_key
-from core.utils.access import is_granted
-from dim.config import config
-from core.repositories.user import has_admin
 
-def validate_api_key(key: str) -> AuthDto:
+def validate_api_key(key: str) -> AuthSchema:
     hashed = hash_sha256(key)
     api_key = get_key(hashed)
 
     if api_key:
-        return AuthDto(
-            user=AuthUserDto(
+        return AuthSchema(
+            user=AuthUserSchema(
                 id=api_key.user.id,
                 is_admin=api_key.user.is_admin,
                 name=api_key.user.name,
@@ -31,7 +31,7 @@ def validate_api_key(key: str) -> AuthDto:
                 quota_usage_in_bytes=api_key.user.quota_usage_in_bytes,
                 quota_size_in_bytes=api_key.user.quota_size_in_bytes,
             ),
-            api_key=AuthApiKeyDto(
+            api_key=AuthApiKeySchema(
                 id=api_key.id,
                 permissions=api_key.permissions,
             ),
@@ -40,7 +40,7 @@ def validate_api_key(key: str) -> AuthDto:
     raise HttpError(401, 'Invalid API key')
 
 
-def validate_session(token: str, headers: HttpHeaders) -> AuthDto:
+def validate_session(token: str, headers: HttpHeaders) -> AuthSchema:
     hashed = hash_sha256(token)
     session = get_by_token(hashed)
 
@@ -69,8 +69,8 @@ def validate_session(token: str, headers: HttpHeaders) -> AuthDto:
                 session.updated_at = now
                 session.save(update_fields=['pin_expires_at', 'updated_at'])
 
-        return AuthDto(
-            user=AuthUserDto(
+        return AuthSchema(
+            user=AuthUserSchema(
                 id=session.user.id,
                 is_admin=session.user.is_admin,
                 name=session.user.name,
@@ -78,7 +78,7 @@ def validate_session(token: str, headers: HttpHeaders) -> AuthDto:
                 quota_usage_in_bytes=session.user.quota_usage_in_bytes,
                 quota_size_in_bytes=session.user.quota_size_in_bytes,
             ),
-            session=AuthSessionDto(
+            session=AuthSessionSchema(
                 id=session.id,
                 has_elevated_permission=has_elevated_permission,
             ),
@@ -100,7 +100,7 @@ def get_cookie_token(cookies: dict[str, str]):
     return cookies.get(ImmichCookie.ACCESS_TOKEN)
 
 
-def validate(request: HttpRequest) -> AuthDto:
+def validate(request: HttpRequest) -> AuthSchema:
     headers = request.headers
     query = request.GET
     cookies = request.COOKIES
@@ -141,7 +141,7 @@ def authenticate(
     permission: Permission | None = None,
     shared_link: bool = False
 ):
-    def check(request: HttpRequest) -> AuthDto:
+    def check(request: HttpRequest) -> AuthSchema:
         authdto = validate(request)
 
         if admin and not authdto.user.is_admin:

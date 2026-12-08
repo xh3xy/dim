@@ -1,4 +1,4 @@
-from core.dtos.plugin import PluginTemplate
+from core.schemas.plugin import PluginTemplate
 from core.models.mixins import CreatedAtMixin
 from core.models.mixins import UpdatedAtMixin
 from core.models.mixins import UuidPrimaryMixin
