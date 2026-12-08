@@ -14,3 +14,6 @@ from .workflow_type import WorkflowType
 from .asset_status import AssetStatus
 from .asset_visibility import AssetVisibility
 from .asset_face_source_type import AssetFaceSourceType
+from .user_metadata_key import UserMetadataKey
+from .user_avatar_color import UserAvatarColor
+from .user_status import UserStatus

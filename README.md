@@ -122,7 +122,7 @@ Here is a list of what's missing, what works, what is work-in-progress:
 
 | Method | Path | Endpoint Name | State |
 |--------|------|---------------|-------|
-| POST | /auth/admin-sign-up | signUpAdmin | :red_square: |
+| POST | /auth/admin-sign-up | signUpAdmin | :green_square: |
 | POST | /auth/change-password | changePassword | :red_square: |
 | POST | /auth/login | login | :red_square: |
 | POST | /auth/logout | logout | :red_square: |

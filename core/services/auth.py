@@ -14,6 +14,8 @@ from core.enums.permission import Permission
 from loguru import logger
 from core.repositories.api_key import get_key
 from core.utils.access import is_granted
+from dim.config import config
+from core.repositories.user import has_admin
 
 def validate_api_key(key: str) -> AuthDto:
     hashed = hash_sha256(key)
@@ -154,3 +156,8 @@ def authenticate(
 
         return authdto
     return check
+
+def authenticate_setup(request: HttpRequest):
+    if config.allow_setup and not has_admin():
+        return True
+    raise HttpError(400, 'Admin setup is not available')

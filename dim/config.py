@@ -9,6 +9,7 @@ class Config(BaseSettings):
         extra='ignore',
     )
 
+    allow_setup: bool = True
     debug: bool = False
     db_name: str
     db_user: str
