@@ -16,6 +16,7 @@ class UserMetadata(UpdateIdMixin, UpdatedAtMixin):
     user = models.ForeignKey(
         User,
         models.CASCADE,
+        related_name='metadata',
     )
     key = models.CharField()
     value = models.JSONField(validators=[validate_user_metadata_value])
