@@ -1,6 +1,14 @@
 from core.models import Session
 from django.db.models import Q
 from django.utils import timezone
+from uuid import UUID
+
+def get(id: UUID) -> Session | None:
+    return (
+        Session.objects
+        .filter(id=id)
+        .first()
+    )
 
 def get_by_token(token: bytes) -> Session | None:
     return (

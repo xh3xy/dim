@@ -7,6 +7,11 @@ from ninja import Schema
 from uuid import UUID
 
 
+class LogoutResponseSchema(Schema):
+    successful: bool
+    redirectUri: str
+
+
 class AuthApiKeySchema(Schema):
     id: UUID
     permissions: list[Permission]

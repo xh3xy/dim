@@ -1,7 +1,9 @@
-from core.enums.immich_cookie import ImmichCookie
-from core.enums.immich_header import ImmichHeader
-from core.enums.immich_query import ImmichQuery
-from core.enums.permission import Permission
+from core.costants import LOGIN_URL
+from core.enums import AuthType
+from core.enums import ImmichCookie
+from core.enums import ImmichHeader
+from core.enums import ImmichQuery
+from core.enums import Permission
 from core.models import Session
 from core.models import User
 from core.repositories.api_key import get_key
@@ -187,3 +189,9 @@ def authenticate_setup(request: HttpRequest):
     if config.allow_setup and not has_admin():
         return True
     raise HttpError(400, 'Admin setup is not available')
+
+def get_logout_endpoint(auth_type: str, oauth_bearer_token: str | None = None):
+    if auth_type != AuthType.OAUTH:
+        return LOGIN_URL
+
+    # TODO: Continue here
