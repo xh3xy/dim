@@ -118,13 +118,13 @@ Here is a list of what's missing, what works, what is work-in-progress:
 
 
 <details>
-<summary>Authentication (0/17)</summary>
+<summary>Authentication (1/17) (1 WIP/Working)</summary>
 
 | Method | Path | Endpoint Name | State |
 |--------|------|---------------|-------|
 | POST | /auth/admin-sign-up | signUpAdmin | :green_square: |
 | POST | /auth/change-password | changePassword | :red_square: |
-| POST | /auth/login | login | :red_square: |
+| POST | /auth/login | login | :yellow_square: |
 | POST | /auth/logout | logout | :red_square: |
 | PUT | /auth/pin-code | changePinCode | :red_square: |
 | POST | /auth/pin-code | setupPinCode | :red_square: |

@@ -2,11 +2,20 @@ from core.enums.immich_cookie import ImmichCookie
 from core.enums.immich_header import ImmichHeader
 from core.enums.immich_query import ImmichQuery
 from core.enums.permission import Permission
+from core.models import Session
+from core.models import User
 from core.repositories.api_key import get_key
 from core.repositories.crypto import hash_sha256
+from core.repositories.crypto import random_bytes_as_text
 from core.repositories.session import get_by_token
 from core.repositories.user import has_admin
-from core.schemas.auth import AuthSchema, AuthUserSchema, AuthSessionSchema, AuthApiKeySchema
+from core.schemas.auth import AuthApiKeySchema
+from core.schemas.auth import AuthUserSchema
+from core.schemas.auth import AuthSchema
+from core.schemas.auth import AuthSessionSchema
+from core.schemas.auth import LoginDetails
+from core.schemas.auth import LoginResponseSchema
+from core.schemas.auth import map_login_response
 from core.utils.access import is_granted
 from core.utils.request import get_user_agent_details
 from datetime import timedelta
@@ -16,6 +25,27 @@ from django.http.request import HttpHeaders
 from django.utils import timezone
 from ninja.errors import HttpError
 from loguru import logger
+
+def create_login_response(
+    user: User,
+    login_details: LoginDetails,
+    oauth_sid: str | None = None,
+    oauth_bearer_token: str | None = None
+) -> LoginResponseSchema:
+    token = random_bytes_as_text(32)
+    hashed = hash_sha256(token)
+
+    Session.objects.create(
+        user=user,
+        token=hashed,
+        device_type=login_details.device_type,
+        device_os=login_details.device_os,
+        app_version=login_details.app_version,
+        oauth_sid=oauth_sid,
+        oauth_bearer_token=oauth_bearer_token,
+    )
+
+    return map_login_response(user, token)
 
 def validate_api_key(key: str) -> AuthSchema:
     hashed = hash_sha256(key)
@@ -86,7 +116,6 @@ def validate_session(token: str, headers: HttpHeaders) -> AuthSchema:
 
     raise HttpError(401, 'Invalid user token')
 
-
 def get_bearer_token(headers: HttpHeaders):
     scheme, _, token = headers.get('authorization', '').partition(' ')
 
@@ -95,10 +124,8 @@ def get_bearer_token(headers: HttpHeaders):
 
     return None
 
-
 def get_cookie_token(cookies: dict[str, str]):
     return cookies.get(ImmichCookie.ACCESS_TOKEN)
-
 
 def validate(request: HttpRequest) -> AuthSchema:
     headers = request.headers
@@ -133,7 +160,6 @@ def validate(request: HttpRequest) -> AuthSchema:
         return validate_api_key(api_key)
 
     raise HttpError(401, 'Authentication required')
-
 
 def authenticate(
     *,

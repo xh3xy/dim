@@ -1,4 +1,7 @@
+from core.schemas.auth import LoginDetails
 from django.http.request import HttpHeaders
+from django.http import HttpRequest
+from ipware import get_client_ip
 from ua_parser import parse
 import re
 
@@ -24,4 +27,18 @@ def get_user_agent_details(headers: HttpHeaders) -> tuple[str, str, str | None]:
         browser or headers.get('devicemodel') or '',
         os or headers.get('devicetype') or '',
         app_version,
+    )
+
+def get_login_details(request: HttpRequest) -> LoginDetails:
+    client_ip, _ = get_client_ip(request)
+    secure = request.is_secure()
+
+    dev_model, dev_type, app_version = get_user_agent_details(request.headers)
+
+    return LoginDetails(
+        client_ip=client_ip if client_ip else 'Unknown',
+        is_secure=secure,
+        device_type=dev_type,
+        device_os=dev_model,
+        app_version=app_version,
     )

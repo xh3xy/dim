@@ -1,4 +1,8 @@
-from core.enums.permission import Permission
+from core.enums import Permission
+from core.enums import UserMetadataKey
+from core.models import User
+from core.models import UserMetadata
+from core.schemas.onboarding import OnboardingSchema
 from ninja import Schema
 from uuid import UUID
 
@@ -40,7 +44,52 @@ class AuthSchema(Schema):
     session: AuthSessionSchema | None = None
 
 
+class LoginDetails(Schema):
+    is_secure: bool
+    client_ip: str
+    device_type: str
+    device_os: str
+    app_version: str | None
+
+
+class LoginCredentialSchema(Schema):
+    #TODO: better validation
+    email: str
+    password: str
+
+
+class LoginResponseSchema(Schema):
+    accessToken: str
+    userId: UUID
+    #TODO: better validation
+    userEmail: str
+    name: str
+    profileImagePath: str
+    isAdmin: bool
+    shouldChangePassword: bool
+    isOnboarded: bool
+
+
 class SignUpSchema(Schema):
     email: str
     name: str
     password: str
+
+def map_login_response(entity: User, accessToken: str) -> LoginResponseSchema:
+    onboarding_metadata: OnboardingSchema | None = None
+
+    user_metadata = UserMetadata.objects.filter(user_id=entity.id)
+    for metadata in user_metadata:
+        if metadata.key == UserMetadataKey.ONBOARDING:
+            onboarding_metadata = metadata.value
+
+    return LoginResponseSchema(
+        accessToken=accessToken,
+        userId=entity.id,
+        userEmail=entity.email,
+        name=entity.name,
+        isAdmin=entity.is_admin,
+        profileImagePath=entity.profile_image_path,
+        shouldChangePassword=entity.should_change_password,
+        isOnboarded=onboarding_metadata.isOnboarded if onboarding_metadata else False,
+    )
