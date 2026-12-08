@@ -78,8 +78,7 @@ class SignUpSchema(Schema):
 def map_login_response(entity: User, accessToken: str) -> LoginResponseSchema:
     onboarding_metadata: OnboardingSchema | None = None
 
-    user_metadata = UserMetadata.objects.filter(user_id=entity.id)
-    for metadata in user_metadata:
+    for metadata in entity.metadata: # pyright: ignore[reportAttributeAccessIssue]
         if metadata.key == UserMetadataKey.ONBOARDING:
             onboarding_metadata = metadata.value
 
