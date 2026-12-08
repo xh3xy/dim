@@ -22,7 +22,7 @@ class User(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     should_change_password = models.BooleanField(default=True)
     avatar_color = models.TextField(choices=UserAvatarColor.choices, null=True)
     deleted_at = models.DateTimeField(null=True)
-    oauth_id = models.TextField(null=True)
+    oauth_id = models.TextField(default='')
     # updated_at - Inherited
     storage_label = models.CharField(unique=True, null=True)
     name = models.CharField(default='') # TODO: remove default, make nullable, and convert empty spaces to null
