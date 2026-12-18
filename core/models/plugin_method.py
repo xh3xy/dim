@@ -1,10 +1,10 @@
 # from core.dtos.json_schema import JsonSchemaDto
+from django.contrib.postgres.fields import ArrayField
+from django.db import models
+
 from core.enums import WorkflowType
 from core.models.mixins import UuidPrimaryMixin
 from core.models.plugin import Plugin
-from django.contrib.postgres.fields import ArrayField
-from django.db import models
-from django_pydantic_field import SchemaField
 
 
 class PluginMethod(UuidPrimaryMixin):

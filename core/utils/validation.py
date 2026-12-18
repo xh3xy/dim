@@ -1,11 +1,12 @@
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from typing import Annotated
+
 from pydantic import PlainSerializer
 
 
 def _iso_z(dt: datetime) -> str:
     return (
-        dt.astimezone(timezone.utc)
+        dt.astimezone(UTC)
         .isoformat(timespec="milliseconds")
         .replace("+00:00", "Z")
     )

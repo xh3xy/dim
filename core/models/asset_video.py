@@ -1,5 +1,6 @@
-from core.models.asset import Asset
 from django.db import models
+
+from core.models.asset import Asset
 
 
 class AssetVideo(models.Model):

@@ -1,9 +1,10 @@
+from django.http import HttpRequest
+
 from core.api.server import server_router
 from core.constants import SERVER_VERSION
 from core.enums.permission import Permission
 from core.schemas.server import ServerApkLinksSchema
 from core.services.auth import authenticate
-from django.http import HttpRequest
 
 
 @server_router.get(

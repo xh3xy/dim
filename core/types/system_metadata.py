@@ -1,6 +1,9 @@
 from datetime import datetime
+
 from ninja import Schema
+
 from core.enums import SystemMetadataKey
+
 
 class AdminOnboarding(Schema):
     is_onboarded: bool

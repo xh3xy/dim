@@ -1,7 +1,9 @@
 # Auxiliary audit model; retained for database parity.
-from core.models.memory import Memory
-from django.db import models
 import uuid
+
+from django.db import models
+
+from core.models.memory import Memory
 
 
 class MemoryAssetAudit(models.Model):

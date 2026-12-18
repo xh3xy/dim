@@ -1,12 +1,15 @@
-from core.models.mixins import CreatedAtMixin
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
-from core.models.mixins import UuidPrimaryMixin
-from core.models.album_asset import AlbumAsset
-from core.models.asset import Asset
-from core.models.user import User
 from django.db import models
 from django.db.models import Q
+
+from core.models.album_asset import AlbumAsset
+from core.models.asset import Asset
+from core.models.mixins import (
+    CreatedAtMixin,
+    UpdatedAtMixin,
+    UpdateIdMixin,
+    UuidPrimaryMixin,
+)
+from core.models.user import User
 
 
 class Activity(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

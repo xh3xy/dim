@@ -1,6 +1,7 @@
+from django.http import HttpRequest
+
 from core.api.server import server_router
 from core.schemas.server import ServerPingResponseSchema
-from django.http import HttpRequest
 
 
 @server_router.get("server/ping", response=ServerPingResponseSchema)

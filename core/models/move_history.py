@@ -1,6 +1,7 @@
 # Auxiliary model: tracks path moves outside core replacement.
-from django.db import models
 import uuid
+
+from django.db import models
 
 
 class MoveHistory(models.Model):

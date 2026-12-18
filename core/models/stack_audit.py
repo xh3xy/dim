@@ -1,6 +1,7 @@
 # Auxiliary audit model; retained for database parity.
-from django.db import models
 import uuid
+
+from django.db import models
 
 
 class StackAudit(models.Model):

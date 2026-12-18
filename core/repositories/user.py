@@ -1,5 +1,6 @@
-from core.models import User
 from uuid import UUID
+
+from core.models import User
 
 
 def get(user_id: UUID, with_deleted: bool = False):

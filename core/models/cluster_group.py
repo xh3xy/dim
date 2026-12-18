@@ -1,8 +1,11 @@
-from core.models.mixins import CreatedAtMixin
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
-from core.models.mixins import UuidPrimaryMixin
 from django.db import models
+
+from core.models.mixins import (
+    CreatedAtMixin,
+    UpdatedAtMixin,
+    UpdateIdMixin,
+    UuidPrimaryMixin,
+)
 
 
 class ClusterGroup(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

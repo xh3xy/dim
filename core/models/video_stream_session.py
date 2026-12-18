@@ -1,6 +1,7 @@
-from core.models.mixins import UuidPrimaryMixin, CreatedAtMixin
-from core.models.asset import Asset
 from django.db import models
+
+from core.models.asset import Asset
+from core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
 
 
 class VideoStreamSession(UuidPrimaryMixin, CreatedAtMixin):

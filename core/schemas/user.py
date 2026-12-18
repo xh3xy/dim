@@ -1,12 +1,10 @@
-from ninja import Schema
-from core.enums import UserAvatarColor
 from uuid import UUID
+
+from ninja import Schema
+
+from core.enums import UserAvatarColor, UserMetadataKey, UserStatus
 from core.models import User
 from core.utils.validation import utc_datetime
-from core.enums import UserStatus
-from core.enums import UserMetadataKey
-from core.models import UserMetadata
-import math
 
 
 class UserLicenseSchema(Schema):

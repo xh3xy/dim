@@ -1,12 +1,9 @@
-from core.models.asset_face import AssetFace
-from core.models.mixins import CreatedAtMixin
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
-from core.models.user import User
-from core.models.person_group import PersonGroup
-from django.contrib.postgres.indexes import GinIndex
-from django.contrib.postgres.indexes import OpClass
 from django.db import models
+
+from core.models.asset_face import AssetFace
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
+from core.models.person_group import PersonGroup
+from core.models.user import User
 
 # TODO: Check later
 # class CurrentDate(models.Func):

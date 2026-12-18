@@ -1,11 +1,10 @@
-from core.enums import AssetFaceSourceType
-from core.models.asset import Asset
-from core.models.asset import AssetVisibility
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
-from django.db import models
-from django.db.models import Q
 import uuid
+
+from django.db import models
+
+from core.enums import AssetFaceSourceType
+from core.models.asset import Asset, AssetVisibility
+from core.models.mixins import UpdatedAtMixin, UpdateIdMixin
 
 
 class AssetFace(UpdatedAtMixin, UpdateIdMixin):

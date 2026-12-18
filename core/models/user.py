@@ -1,15 +1,15 @@
-from core.enums.user_avatar_color import UserAvatarColor
-from core.enums.user_status import UserStatus
-from core.models.cluster_group import ClusterGroup
-from core.models.mixins import CreatedAtMixin
-from core.models.mixins import UuidPrimaryMixin
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins.update_id import UpdateIdMixin
+import uuid
+
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.utils import timezone
-import uuid
+
+from core.enums.user_avatar_color import UserAvatarColor
+from core.enums.user_status import UserStatus
+from core.models.cluster_group import ClusterGroup
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UuidPrimaryMixin
+from core.models.mixins.update_id import UpdateIdMixin
 
 
 class User(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

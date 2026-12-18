@@ -1,9 +1,9 @@
-from core.models.asset import Asset
-from core.models.mixins import CreatedAtMixin
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
-from django.db import models
 import uuid
+
+from django.db import models
+
+from core.models.asset import Asset
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
 
 
 class AssetFileType(models.TextChoices):

@@ -1,7 +1,9 @@
-from core.models import Session
+from uuid import UUID
+
 from django.db.models import Q
 from django.utils import timezone
-from uuid import UUID
+
+from core.models import Session
 
 
 def get(id: UUID) -> Session | None:

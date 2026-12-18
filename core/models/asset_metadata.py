@@ -1,7 +1,7 @@
-from core.models.asset import Asset
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
 from django.db import models
+
+from core.models.asset import Asset
+from core.models.mixins import UpdatedAtMixin, UpdateIdMixin
 
 
 class AssetMetadata(UpdatedAtMixin, UpdateIdMixin):

@@ -1,12 +1,12 @@
-from core.models.mixins import CreatedAtMixin
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
-from core.models.album import Album
-from core.models.asset import Asset
+import uuid
+
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
-import uuid
+
+from core.models.album import Album
+from core.models.asset import Asset
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
 
 
 class AlbumAsset(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

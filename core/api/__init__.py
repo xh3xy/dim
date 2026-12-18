@@ -1,7 +1,9 @@
 from importlib import import_module
 from pkgutil import walk_packages
+
 from ninja import NinjaAPI
 from ninja.errors import HttpError
+
 from .authentication import authentication_router
 from .server import server_router
 

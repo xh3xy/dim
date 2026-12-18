@@ -1,5 +1,5 @@
-from core.models import SystemMetadata
 from core.enums import SystemMetadataKey
+from core.models import SystemMetadata
 from core.types.system_metadata import SYSTEM_METADATA_MODELS
 
 

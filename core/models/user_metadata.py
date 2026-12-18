@@ -1,10 +1,10 @@
-from core.models.user import User
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
+
+from core.models.mixins import UpdatedAtMixin, UpdateIdMixin
+from core.models.user import User
 
 
 # TODO: Better validation?

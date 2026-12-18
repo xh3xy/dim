@@ -1,17 +1,14 @@
+from django.contrib.auth.hashers import check_password, make_password
+from django.http import HttpRequest, HttpResponse
+from loguru import logger
+from ninja.errors import HttpError
+
 from core.api.authentication import authentication_router
-from core.enums import ImmichCookie
-from core.enums import AuthType
+from core.enums import AuthType, ImmichCookie
 from core.repositories.user import get_by_email
-from core.schemas.auth import LoginResponseSchema
-from core.schemas.auth import LoginCredentialSchema
+from core.schemas.auth import LoginCredentialSchema, LoginResponseSchema
 from core.services.auth import create_login_response
 from core.utils.request import get_login_details
-from django.contrib.auth.hashers import check_password
-from django.contrib.auth.hashers import make_password
-from django.http import HttpRequest
-from django.http import HttpResponse
-from ninja.errors import HttpError
-from loguru import logger
 
 
 @authentication_router.post("auth/login", response=LoginResponseSchema)

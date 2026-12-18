@@ -1,14 +1,15 @@
-from core.enums import AssetType
-from core.enums import ChecksumAlgorithm
-from core.enums import AssetStatus
-from core.enums import AssetVisibility
-from core.models.mixins import CreatedAtMixin
-from core.models.mixins import UpdatedAtMixin
-from core.models.mixins import UpdateIdMixin
-from core.models.mixins import UuidPrimaryMixin
+import uuid
+
 from django.db import models
 from django.db.models import Q
-import uuid
+
+from core.enums import AssetStatus, AssetType, AssetVisibility, ChecksumAlgorithm
+from core.models.mixins import (
+    CreatedAtMixin,
+    UpdatedAtMixin,
+    UpdateIdMixin,
+    UuidPrimaryMixin,
+)
 
 
 class Asset(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

@@ -1,6 +1,6 @@
-from core.models.mixins import UuidPrimaryMixin
-from core.models.mixins import CreatedAtMixin
 from django.db import models
+
+from core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
 
 
 class VersionHistory(UuidPrimaryMixin, CreatedAtMixin):

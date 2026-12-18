@@ -1,9 +1,9 @@
+from django.db import models
+
 from core.enums import WorkflowResult
-from core.models.mixins import CreatedAtMixin
-from core.models.mixins import UuidPrimaryMixin
+from core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
 from core.models.workflow import Workflow
 from core.models.workflow_step import WorkflowStep
-from django.db import models
 
 
 class WorkflowLog(UuidPrimaryMixin, CreatedAtMixin):

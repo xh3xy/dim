@@ -1,10 +1,10 @@
-from core.enums import Permission
-from core.enums import UserMetadataKey
+from uuid import UUID
+
+from ninja import Schema
+
+from core.enums import Permission, UserMetadataKey
 from core.models import User
 from core.schemas.onboarding import OnboardingSchema
-from django.http import HttpRequest
-from ninja import Schema
-from uuid import UUID
 
 
 class LogoutResponseSchema(Schema):

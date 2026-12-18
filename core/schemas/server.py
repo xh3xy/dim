@@ -1,7 +1,6 @@
 from core.types.dim_response_schema import DimResponseSchema
 
 
-
 class ServerAboutResponseSchema(DimResponseSchema):
     version: str
     version_url: str

@@ -1,32 +1,30 @@
-from core.constants import LOGIN_URL
-from core.enums import AuthType
-from core.enums import ImmichCookie
-from core.enums import ImmichHeader
-from core.enums import ImmichQuery
-from core.enums import Permission
-from core.models import Session
-from core.models import User
-from core.repositories.api_key import get_key
-from core.repositories.crypto import hash_sha256
-from core.repositories.crypto import random_bytes_as_text
-from core.repositories.session import get_by_token
-from core.repositories.user import has_admin
-from core.schemas.auth import AuthApiKeySchema
-from core.schemas.auth import AuthUserSchema
-from core.schemas.auth import AuthSchema
-from core.schemas.auth import AuthSessionSchema
-from core.schemas.auth import LoginDetails
-from core.schemas.auth import LoginResponseSchema
-from core.schemas.auth import map_login_response
-from core.utils.access import is_granted
-from core.utils.request import get_user_agent_details
 from datetime import timedelta
-from dim.config import config
+
 from django.http import HttpRequest
 from django.http.request import HttpHeaders
 from django.utils import timezone
-from ninja.errors import HttpError
 from loguru import logger
+from ninja.errors import HttpError
+
+from core.constants import LOGIN_URL
+from core.enums import AuthType, ImmichCookie, ImmichHeader, ImmichQuery, Permission
+from core.models import Session, User
+from core.repositories.api_key import get_key
+from core.repositories.crypto import hash_sha256, random_bytes_as_text
+from core.repositories.session import get_by_token
+from core.repositories.user import has_admin
+from core.schemas.auth import (
+    AuthApiKeySchema,
+    AuthSchema,
+    AuthSessionSchema,
+    AuthUserSchema,
+    LoginDetails,
+    LoginResponseSchema,
+    map_login_response,
+)
+from core.utils.access import is_granted
+from core.utils.request import get_user_agent_details
+from dim.config import config
 
 
 def create_login_response(

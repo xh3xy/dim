@@ -1,12 +1,11 @@
-from core.models import User
-from core.models import ClusterGroup
-from core.repositories.user import get_by_email
-from core.repositories.user import has_admin
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
 from loguru import logger
 from ninja.errors import HttpError
 from sanitize_filename import sanitize
+
+from core.models import ClusterGroup, User
+from core.repositories.user import get_by_email, has_admin
 
 
 def create_user(dto: User) -> User:

@@ -16,17 +16,19 @@ class BuildMetadataSchema(Schema):
     third_party_documentation_url: str | None = None
     third_party_support_url: str | None = None
 
+
 class LicensePublicKeySchema(Schema):
     client: str
     server: str
 
+
 class EnvData(Schema):
     host: str | None = None
     port: int
-    #TODO: environment: ImmichEnvironment;
+    # TODO: environment: ImmichEnvironment;
     config_file: str | None = None
-    #TODO: log_level?: LogLevel;
-    #TODO: log_format?: LogFormat;
+    # TODO: log_level?: LogLevel;
+    # TODO: log_format?: LogFormat;
 
     build_metadata: BuildMetadataSchema
 

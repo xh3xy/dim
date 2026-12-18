@@ -1,5 +1,6 @@
-from core.schemas.env import EnvData, BuildMetadataSchema
+from core.schemas.env import BuildMetadataSchema, EnvData
 from dim.config import config
+
 
 def get_env() -> EnvData:
     return EnvData(
@@ -19,5 +20,4 @@ def get_env() -> EnvData:
             third_party_documentation_url=config.third_party_documentation_url,
             third_party_support_url=config.third_party_support_url,
         ),
-        
     )

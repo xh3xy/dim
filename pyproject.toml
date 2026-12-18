@@ -1,7 +1,7 @@
 [project]
 name = "dim"
 version = "3.4.0"
-description = "Default template for PDM package"
+description = "Unofficial Immich server reimplementation in Python (Django + Django Ninja), built for learning purposes."
 authors = [
     {name = "Hexy",email = "unreachable@xh3.dev"},
 ]
@@ -20,7 +20,16 @@ dev = [
 distribution = false
 
 [tool.ruff]
-lint.select = ["DJ", "Q"]
+lint.select = [
+    "B",
+    "DJ",
+    "E",
+    "F",
+    "I",
+    "SIM",
+    "UP",
+    "W",
+]
 
 [tool.ruff.lint.isort]
 order-by-type = false

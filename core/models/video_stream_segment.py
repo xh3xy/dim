@@ -1,5 +1,6 @@
-from core.models.video_stream_variant import VideoStreamVariant
 from django.db import models
+
+from core.models.video_stream_variant import VideoStreamVariant
 
 
 class VideoStreamSegment(models.Model):

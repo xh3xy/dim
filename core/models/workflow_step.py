@@ -1,8 +1,9 @@
+from django.core.exceptions import ValidationError
+from django.db import models
+
 from core.models.mixins import UuidPrimaryMixin
 from core.models.plugin_method import PluginMethod
 from core.models.workflow import Workflow
-from django.core.exceptions import ValidationError
-from django.db import models
 
 
 # TODO: Better validation?

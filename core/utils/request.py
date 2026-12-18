@@ -1,9 +1,11 @@
-from core.schemas.auth import LoginDetails
-from django.http.request import HttpHeaders
+import re
+
 from django.http import HttpRequest
+from django.http.request import HttpHeaders
 from ipware import get_client_ip
 from ua_parser import parse
-import re
+
+from core.schemas.auth import LoginDetails
 
 
 def get_app_version_from_ua(ua: str) -> str | None:

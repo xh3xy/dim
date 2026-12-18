@@ -1,6 +1,7 @@
+from django.db import models
+
 from core.models.asset import Asset
 from core.models.tag import Tag
-from django.db import models
 
 
 class TagAsset(models.Model):

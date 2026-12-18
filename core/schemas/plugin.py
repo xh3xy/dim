@@ -1,5 +1,7 @@
 from typing import Any
+
 from ninja import Schema
+
 from core.enums.workflow_trigger import WorkflowTrigger
 
 
