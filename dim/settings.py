@@ -56,10 +56,10 @@ ASGI_APPLICATION = "dim.asgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": config.db_name,
-        "USER": config.db_user,
+        "NAME": config.db_database_name,
+        "USER": config.db_username,
         "PASSWORD": config.db_password.get_secret_value(),
-        "HOST": config.db_host,
+        "HOST": config.db_hostname,
         "PORT": config.db_port,
     }
 }
