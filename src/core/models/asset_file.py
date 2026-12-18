@@ -1,0 +1,35 @@
+import uuid
+
+from django.db import models
+
+from src.core.models.asset import Asset
+from src.core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
+
+
+class AssetFileType(models.TextChoices):
+    FULL_SIZE = "fullsize"
+    PREVIEW = "preview"
+    THUMBNAIL = "thumbnail"
+    SIDECAR = "sidecar"
+    ENCODED_VIDEO = "encoded_video"
+
+
+class AssetFile(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
+    id = models.UUIDField(default=uuid.uuid7, primary_key=True)
+    asset = models.ForeignKey(Asset, models.CASCADE)
+    # created_at - Inherited
+    # updated_at - Inherited
+    type = models.CharField(choices=AssetFileType.choices)
+    path = models.CharField()
+    # update_id - Inherited
+    is_edited = models.BooleanField(default=False)
+    is_progressive = models.BooleanField(default=False)
+    is_transparent = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("asset", "type", "is_edited"),
+                name="asset_file_assetId_type_isEdited_uniq",
+            ),
+        ]
