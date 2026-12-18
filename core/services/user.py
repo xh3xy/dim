@@ -8,16 +8,19 @@ from loguru import logger
 from ninja.errors import HttpError
 from sanitize_filename import sanitize
 
+
 def create_user(dto: User) -> User:
     exists = get_by_email(dto.email)
     if exists:
-        logger.debug('User creation rejected: user already exists')
-        raise HttpError(400, 'Email is not available')
+        logger.debug("User creation rejected: user already exists")
+        raise HttpError(400, "Email is not available")
 
     if not dto.is_admin:
         local_admin = has_admin()
-        if not local_admin :
-            raise HttpError(400, 'The first registered account must be the administrator.')
+        if not local_admin:
+            raise HttpError(
+                400, "The first registered account must be the administrator."
+            )
 
     if dto.password:
         dto.password = make_password(dto.password)

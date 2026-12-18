@@ -4,7 +4,7 @@ from django.db import models
 
 
 class FutoBackupsRepositoryPath(models.Model):
-    pk = models.CompositePrimaryKey('repository_id', 'path')
+    pk = models.CompositePrimaryKey("repository_id", "path")
     repository = models.ForeignKey(
         FutoBackupsRepositories,
         models.CASCADE,

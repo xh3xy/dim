@@ -6,6 +6,7 @@ from core.models.user import User
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
+
 class Passkey(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     name = models.CharField(null=True)
     credential_id = models.CharField(unique=True)

@@ -14,1201 +14,2551 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Album',
+            name="Album",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('album_name', models.CharField(default='Untitled Album')),
-                ('description', models.TextField(null=True)),
-                ('deleted_at', models.DateTimeField(null=True)),
-                ('is_activity_enabled', models.BooleanField(default=True)),
-                ('order', models.CharField(choices=[('asc', 'Asc'), ('desc', 'Desc')], default='desc')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("album_name", models.CharField(default="Untitled Album")),
+                ("description", models.TextField(null=True)),
+                ("deleted_at", models.DateTimeField(null=True)),
+                ("is_activity_enabled", models.BooleanField(default=True)),
+                (
+                    "order",
+                    models.CharField(
+                        choices=[("asc", "Asc"), ("desc", "Desc")], default="desc"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='AlbumAudit',
+            name="AlbumAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('album', models.UUIDField()),
-                ('user', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("album", models.UUIDField()),
+                ("user", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='AlbumUserAudit',
+            name="AlbumUserAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('album_id', models.UUIDField()),
-                ('user_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("album_id", models.UUIDField()),
+                ("user_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='Asset',
+            name="Asset",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('type', models.TextField(choices=[('IMAGE', 'Image'), ('VIDEO', 'Video'), ('AUDIO', 'Audio'), ('OTHER', 'Other')])),
-                ('original_path', models.CharField()),
-                ('file_created_at', models.DateTimeField()),
-                ('file_modified_at', models.DateTimeField()),
-                ('is_favorite', models.BooleanField(default=False)),
-                ('duration', models.IntegerField(blank=True, null=True)),
-                ('checksum', models.BinaryField()),
-                ('checksum_algorithm', models.CharField(choices=[('sha1', 'Sha1 File'), ('sha1-path', 'Sha1 Path')], default='sha1')),
-                ('original_filename', models.CharField()),
-                ('thumbhash', models.BinaryField(blank=True, null=True)),
-                ('is_offline', models.BooleanField(default=False)),
-                ('is_external', models.BooleanField(default=False)),
-                ('deleted_at', models.DateTimeField(blank=True, null=True)),
-                ('local_date_time', models.DateTimeField()),
-                ('duplicate_id', models.UUIDField(blank=True, null=True)),
-                ('status', models.CharField(choices=[('active', 'Active'), ('trashed', 'Trashed'), ('deleted', 'Deleted')], default='active')),
-                ('visibility', models.CharField(choices=[('archive', 'Archive'), ('timeline', 'Timeline'), ('hidden', 'Hidden'), ('locked', 'Locked')], default='timeline')),
-                ('width', models.IntegerField(blank=True, null=True)),
-                ('height', models.IntegerField(blank=True, null=True)),
-                ('is_edited', models.BooleanField(default=False)),
-                ('live_photo_video', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='core.asset')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                (
+                    "type",
+                    models.TextField(
+                        choices=[
+                            ("IMAGE", "Image"),
+                            ("VIDEO", "Video"),
+                            ("AUDIO", "Audio"),
+                            ("OTHER", "Other"),
+                        ]
+                    ),
+                ),
+                ("original_path", models.CharField()),
+                ("file_created_at", models.DateTimeField()),
+                ("file_modified_at", models.DateTimeField()),
+                ("is_favorite", models.BooleanField(default=False)),
+                ("duration", models.IntegerField(blank=True, null=True)),
+                ("checksum", models.BinaryField()),
+                (
+                    "checksum_algorithm",
+                    models.CharField(
+                        choices=[("sha1", "Sha1 File"), ("sha1-path", "Sha1 Path")],
+                        default="sha1",
+                    ),
+                ),
+                ("original_filename", models.CharField()),
+                ("thumbhash", models.BinaryField(blank=True, null=True)),
+                ("is_offline", models.BooleanField(default=False)),
+                ("is_external", models.BooleanField(default=False)),
+                ("deleted_at", models.DateTimeField(blank=True, null=True)),
+                ("local_date_time", models.DateTimeField()),
+                ("duplicate_id", models.UUIDField(blank=True, null=True)),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("active", "Active"),
+                            ("trashed", "Trashed"),
+                            ("deleted", "Deleted"),
+                        ],
+                        default="active",
+                    ),
+                ),
+                (
+                    "visibility",
+                    models.CharField(
+                        choices=[
+                            ("archive", "Archive"),
+                            ("timeline", "Timeline"),
+                            ("hidden", "Hidden"),
+                            ("locked", "Locked"),
+                        ],
+                        default="timeline",
+                    ),
+                ),
+                ("width", models.IntegerField(blank=True, null=True)),
+                ("height", models.IntegerField(blank=True, null=True)),
+                ("is_edited", models.BooleanField(default=False)),
+                (
+                    "live_photo_video",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to="core.asset",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='AssetAudit',
+            name="AssetAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('asset_id', models.UUIDField()),
-                ('owner_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("asset_id", models.UUIDField()),
+                ("owner_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='AssetEditAudit',
+            name="AssetEditAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('edit_id', models.UUIDField()),
-                ('asset_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("edit_id", models.UUIDField()),
+                ("asset_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='AssetFace',
+            name="AssetFace",
             fields=[
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('image_width', models.IntegerField(default=0)),
-                ('image_height', models.IntegerField(default=0)),
-                ('bounding_box_x1', models.IntegerField(default=0)),
-                ('bounding_box_y1', models.IntegerField(default=0)),
-                ('bounding_box_x2', models.IntegerField(default=0)),
-                ('bounding_box_y2', models.IntegerField(default=0)),
-                ('source_type', models.CharField(choices=[('machine-learning', 'Machine Learning'), ('exif', 'Exif'), ('manual', 'Manual')], default='machine-learning')),
-                ('deleted_at', models.DateTimeField(blank=True, null=True)),
-                ('is_visible', models.BooleanField(default=True)),
-                ('owner_id', models.UUIDField()),
-                ('asset_visibility', models.CharField(choices=[('archive', 'Archive'), ('timeline', 'Timeline'), ('hidden', 'Hidden'), ('locked', 'Locked')])),
-                ('asset_deleted_at', models.DateTimeField(blank=True, null=True)),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("image_width", models.IntegerField(default=0)),
+                ("image_height", models.IntegerField(default=0)),
+                ("bounding_box_x1", models.IntegerField(default=0)),
+                ("bounding_box_y1", models.IntegerField(default=0)),
+                ("bounding_box_x2", models.IntegerField(default=0)),
+                ("bounding_box_y2", models.IntegerField(default=0)),
+                (
+                    "source_type",
+                    models.CharField(
+                        choices=[
+                            ("machine-learning", "Machine Learning"),
+                            ("exif", "Exif"),
+                            ("manual", "Manual"),
+                        ],
+                        default="machine-learning",
+                    ),
+                ),
+                ("deleted_at", models.DateTimeField(blank=True, null=True)),
+                ("is_visible", models.BooleanField(default=True)),
+                ("owner_id", models.UUIDField()),
+                (
+                    "asset_visibility",
+                    models.CharField(
+                        choices=[
+                            ("archive", "Archive"),
+                            ("timeline", "Timeline"),
+                            ("hidden", "Hidden"),
+                            ("locked", "Locked"),
+                        ]
+                    ),
+                ),
+                ("asset_deleted_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='AssetFaceAudit',
+            name="AssetFaceAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('asset_face_id', models.UUIDField()),
-                ('asset_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("asset_face_id", models.UUIDField()),
+                ("asset_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='AssetMetadataAudit',
+            name="AssetMetadataAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('asset_id', models.UUIDField()),
-                ('key', models.CharField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("asset_id", models.UUIDField()),
+                ("key", models.CharField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='AssetOcrAudit',
+            name="AssetOcrAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('asset_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("asset_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='ClusterGroup',
+            name="ClusterGroup",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('name', models.CharField(blank=True, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("name", models.CharField(blank=True, null=True)),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='FutoBackupsBackends',
+            name="FutoBackupsBackends",
             fields=[
-                ('id', models.UUIDField(primary_key=True, serialize=False)),
-                ('configuration', models.JSONField()),
+                ("id", models.UUIDField(primary_key=True, serialize=False)),
+                ("configuration", models.JSONField()),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsConfig',
+            name="FutoBackupsConfig",
             fields=[
-                ('key', models.TextField(primary_key=True, serialize=False)),
-                ('value', models.JSONField()),
+                ("key", models.TextField(primary_key=True, serialize=False)),
+                ("value", models.JSONField()),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsRepositories',
+            name="FutoBackupsRepositories",
             fields=[
-                ('id', models.UUIDField(primary_key=True, serialize=False)),
-                ('remote_id', models.TextField()),
-                ('retention_policy', models.JSONField(null=True)),
-                ('site_code', models.TextField(null=True)),
-                ('storage_cluster_code', models.TextField(null=True)),
-                ('backend', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, to='core.futobackupsbackends')),
+                ("id", models.UUIDField(primary_key=True, serialize=False)),
+                ("remote_id", models.TextField()),
+                ("retention_policy", models.JSONField(null=True)),
+                ("site_code", models.TextField(null=True)),
+                ("storage_cluster_code", models.TextField(null=True)),
+                (
+                    "backend",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        to="core.futobackupsbackends",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsJobs',
+            name="FutoBackupsJobs",
             fields=[
-                ('id', models.UUIDField(primary_key=True, serialize=False)),
-                ('sequence', models.BigIntegerField(unique=True)),
-                ('name', models.TextField()),
-                ('data', models.JSONField()),
-                ('repository_id', models.TextField()),
-                ('status', models.TextField()),
-                ('outcome', models.JSONField(null=True)),
-                ('log_file_path', models.TextField()),
-                ('queued_at', models.DateTimeField()),
-                ('start', models.DateTimeField(null=True)),
-                ('end', models.DateTimeField(null=True)),
+                ("id", models.UUIDField(primary_key=True, serialize=False)),
+                ("sequence", models.BigIntegerField(unique=True)),
+                ("name", models.TextField()),
+                ("data", models.JSONField()),
+                ("repository_id", models.TextField()),
+                ("status", models.TextField()),
+                ("outcome", models.JSONField(null=True)),
+                ("log_file_path", models.TextField()),
+                ("queued_at", models.DateTimeField()),
+                ("start", models.DateTimeField(null=True)),
+                ("end", models.DateTimeField(null=True)),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsKyselyMigrations',
+            name="FutoBackupsKyselyMigrations",
             fields=[
-                ('name', models.CharField(max_length=255, primary_key=True, serialize=False)),
-                ('timestamp', models.CharField(max_length=255)),
+                (
+                    "name",
+                    models.CharField(max_length=255, primary_key=True, serialize=False),
+                ),
+                ("timestamp", models.CharField(max_length=255)),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsKyselyMigrationsLock',
+            name="FutoBackupsKyselyMigrationsLock",
             fields=[
-                ('id', models.CharField(max_length=255, primary_key=True, serialize=False)),
-                ('is_locked', models.IntegerField()),
+                (
+                    "id",
+                    models.CharField(max_length=255, primary_key=True, serialize=False),
+                ),
+                ("is_locked", models.IntegerField()),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsSchedule',
+            name="FutoBackupsSchedule",
             fields=[
-                ('id', models.UUIDField(primary_key=True, serialize=False)),
-                ('name', models.TextField()),
-                ('paused', models.BooleanField()),
-                ('cron', models.TextField()),
-                ('ordering', models.TextField()),
-                ('last_run', models.DateTimeField(null=True)),
-                ('last_finished', models.DateTimeField(null=True)),
+                ("id", models.UUIDField(primary_key=True, serialize=False)),
+                ("name", models.TextField()),
+                ("paused", models.BooleanField()),
+                ("cron", models.TextField()),
+                ("ordering", models.TextField()),
+                ("last_run", models.DateTimeField(null=True)),
+                ("last_finished", models.DateTimeField(null=True)),
             ],
         ),
         migrations.CreateModel(
-            name='GeodataPlaces',
+            name="GeodataPlaces",
             fields=[
-                ('id', models.IntegerField(primary_key=True, serialize=False)),
-                ('name', models.CharField(max_length=200)),
-                ('longitude', models.FloatField()),
-                ('latitude', models.FloatField()),
-                ('country_code', models.CharField(max_length=2)),
-                ('admin1_code', models.CharField(blank=True, max_length=20, null=True)),
-                ('admin2_code', models.CharField(blank=True, max_length=80, null=True)),
-                ('modification_date', models.DateField()),
-                ('admin1_name', models.CharField(blank=True, null=True)),
-                ('admin2_name', models.CharField(blank=True, null=True)),
-                ('alternate_names', models.CharField(blank=True, null=True)),
+                ("id", models.IntegerField(primary_key=True, serialize=False)),
+                ("name", models.CharField(max_length=200)),
+                ("longitude", models.FloatField()),
+                ("latitude", models.FloatField()),
+                ("country_code", models.CharField(max_length=2)),
+                ("admin1_code", models.CharField(blank=True, max_length=20, null=True)),
+                ("admin2_code", models.CharField(blank=True, max_length=80, null=True)),
+                ("modification_date", models.DateField()),
+                ("admin1_name", models.CharField(blank=True, null=True)),
+                ("admin2_name", models.CharField(blank=True, null=True)),
+                ("alternate_names", models.CharField(blank=True, null=True)),
             ],
         ),
         migrations.CreateModel(
-            name='Library',
+            name="Library",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('name', models.CharField()),
-                ('import_paths', django.contrib.postgres.fields.ArrayField(base_field=models.TextField())),
-                ('exclusion_patterns', django.contrib.postgres.fields.ArrayField(base_field=models.TextField())),
-                ('deleted_at', models.DateTimeField(null=True)),
-                ('refreshed_at', models.DateTimeField(null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("name", models.CharField()),
+                (
+                    "import_paths",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.TextField()
+                    ),
+                ),
+                (
+                    "exclusion_patterns",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.TextField()
+                    ),
+                ),
+                ("deleted_at", models.DateTimeField(null=True)),
+                ("refreshed_at", models.DateTimeField(null=True)),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='Memory',
+            name="Memory",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('deleted_at', models.DateTimeField(blank=True, null=True)),
-                ('type', models.CharField(choices=[('on_this_day', 'On this day'), ('birthday', 'Birthday')])),
-                ('data', models.JSONField()),
-                ('is_saved', models.BooleanField(default=False)),
-                ('memory_at', models.DateTimeField()),
-                ('seen_at', models.DateTimeField(blank=True, null=True)),
-                ('show_at', models.DateTimeField(blank=True, null=True)),
-                ('hide_at', models.DateTimeField(blank=True, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("deleted_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("on_this_day", "On this day"),
+                            ("birthday", "Birthday"),
+                        ]
+                    ),
+                ),
+                ("data", models.JSONField()),
+                ("is_saved", models.BooleanField(default=False)),
+                ("memory_at", models.DateTimeField()),
+                ("seen_at", models.DateTimeField(blank=True, null=True)),
+                ("show_at", models.DateTimeField(blank=True, null=True)),
+                ("hide_at", models.DateTimeField(blank=True, null=True)),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='MemoryAudit',
+            name="MemoryAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('memory', models.UUIDField()),
-                ('user', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("memory", models.UUIDField()),
+                ("user", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='MigrationOverrides',
+            name="MigrationOverrides",
             fields=[
-                ('name', models.CharField(primary_key=True, serialize=False)),
-                ('value', models.JSONField()),
+                ("name", models.CharField(primary_key=True, serialize=False)),
+                ("value", models.JSONField()),
             ],
         ),
         migrations.CreateModel(
-            name='NaturalearthCountries',
+            name="NaturalearthCountries",
             fields=[
-                ('id', models.AutoField(primary_key=True, serialize=False)),
-                ('admin', models.CharField(max_length=50)),
-                ('admin_a3', models.CharField(max_length=3)),
-                ('type', models.CharField(max_length=50)),
-                ('coordinates', models.TextField()),
+                ("id", models.AutoField(primary_key=True, serialize=False)),
+                ("admin", models.CharField(max_length=50)),
+                ("admin_a3", models.CharField(max_length=3)),
+                ("type", models.CharField(max_length=50)),
+                ("coordinates", models.TextField()),
             ],
         ),
         migrations.CreateModel(
-            name='PartnerAudit',
+            name="PartnerAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('shared_by_id', models.UUIDField()),
-                ('shared_with_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("shared_by_id", models.UUIDField()),
+                ("shared_with_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='PersonAudit',
+            name="PersonAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('person_group_id', models.UUIDField()),
-                ('owner_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("person_group_id", models.UUIDField()),
+                ("owner_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='PersonGroupAudit',
+            name="PersonGroupAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('person_group_id', models.UUIDField()),
-                ('cluster_group_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("person_group_id", models.UUIDField()),
+                ("cluster_group_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='StackAudit',
+            name="StackAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('stack', models.UUIDField()),
-                ('user', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("stack", models.UUIDField()),
+                ("user", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='SystemMetadata',
+            name="SystemMetadata",
             fields=[
-                ('key', models.CharField(primary_key=True, serialize=False)),
-                ('value', models.JSONField()),
+                ("key", models.CharField(primary_key=True, serialize=False)),
+                ("value", models.JSONField()),
             ],
         ),
         migrations.CreateModel(
-            name='UserAudit',
+            name="UserAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('user_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("user_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='UserMetadataAudit',
+            name="UserMetadataAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('user_id', models.UUIDField()),
-                ('key', models.CharField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("user_id", models.UUIDField()),
+                ("key", models.CharField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
             ],
         ),
         migrations.CreateModel(
-            name='VersionHistory',
+            name="VersionHistory",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('version', models.CharField()),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("version", models.CharField()),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='AlbumAsset',
+            name="AlbumAsset",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('dim_pk', models.BigAutoField(primary_key=True, serialize=False)),
-                ('album', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.album')),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                ("dim_pk", models.BigAutoField(primary_key=True, serialize=False)),
+                (
+                    "album",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.album"
+                    ),
+                ),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='AlbumAssetAudit',
+            name="AlbumAssetAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('asset_id', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
-                ('album', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.album')),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("asset_id", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "album",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.album"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='AssetAudio',
+            name="AssetAudio",
             fields=[
-                ('asset', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.asset')),
-                ('bitrate', models.IntegerField()),
-                ('index', models.SmallIntegerField()),
-                ('profile', models.SmallIntegerField(blank=True, null=True)),
-                ('codec_name', models.TextField()),
+                (
+                    "asset",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.asset",
+                    ),
+                ),
+                ("bitrate", models.IntegerField()),
+                ("index", models.SmallIntegerField()),
+                ("profile", models.SmallIntegerField(blank=True, null=True)),
+                ("codec_name", models.TextField()),
             ],
         ),
         migrations.CreateModel(
-            name='AssetExif',
+            name="AssetExif",
             fields=[
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('asset', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.asset')),
-                ('make', models.CharField(blank=True, null=True)),
-                ('model', models.CharField(blank=True, null=True)),
-                ('exif_image_width', models.IntegerField(blank=True, null=True)),
-                ('exif_image_height', models.IntegerField(blank=True, null=True)),
-                ('file_size_in_byte', models.BigIntegerField(blank=True, null=True)),
-                ('orientation', models.CharField(blank=True, null=True)),
-                ('date_time_original', models.DateTimeField(blank=True, null=True)),
-                ('modify_date', models.DateTimeField(blank=True, null=True)),
-                ('lens_model', models.CharField(blank=True, null=True)),
-                ('f_number', models.FloatField(blank=True, null=True)),
-                ('focal_length', models.FloatField(blank=True, null=True)),
-                ('iso', models.IntegerField(blank=True, null=True)),
-                ('latitude', models.FloatField(blank=True, null=True)),
-                ('longitude', models.FloatField(blank=True, null=True)),
-                ('city', models.CharField(blank=True, null=True)),
-                ('state', models.CharField(blank=True, null=True)),
-                ('country', models.CharField(blank=True, null=True)),
-                ('description', models.TextField(default='')),
-                ('fps', models.FloatField(blank=True, null=True)),
-                ('exposure_time', models.CharField(blank=True, null=True)),
-                ('live_photo_cid', models.CharField(blank=True, null=True)),
-                ('time_zone', models.CharField(blank=True, null=True)),
-                ('projection_type', models.CharField(blank=True, null=True)),
-                ('profile_description', models.CharField(blank=True, null=True)),
-                ('color_space', models.CharField(blank=True, null=True)),
-                ('bits_per_sample', models.IntegerField(blank=True, null=True)),
-                ('auto_stack_id', models.CharField(blank=True, null=True)),
-                ('rating', models.IntegerField(blank=True, null=True)),
-                ('locked_properties', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(blank=True), blank=True, null=True)),
-                ('tags', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(), blank=True, null=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "asset",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.asset",
+                    ),
+                ),
+                ("make", models.CharField(blank=True, null=True)),
+                ("model", models.CharField(blank=True, null=True)),
+                ("exif_image_width", models.IntegerField(blank=True, null=True)),
+                ("exif_image_height", models.IntegerField(blank=True, null=True)),
+                ("file_size_in_byte", models.BigIntegerField(blank=True, null=True)),
+                ("orientation", models.CharField(blank=True, null=True)),
+                ("date_time_original", models.DateTimeField(blank=True, null=True)),
+                ("modify_date", models.DateTimeField(blank=True, null=True)),
+                ("lens_model", models.CharField(blank=True, null=True)),
+                ("f_number", models.FloatField(blank=True, null=True)),
+                ("focal_length", models.FloatField(blank=True, null=True)),
+                ("iso", models.IntegerField(blank=True, null=True)),
+                ("latitude", models.FloatField(blank=True, null=True)),
+                ("longitude", models.FloatField(blank=True, null=True)),
+                ("city", models.CharField(blank=True, null=True)),
+                ("state", models.CharField(blank=True, null=True)),
+                ("country", models.CharField(blank=True, null=True)),
+                ("description", models.TextField(default="")),
+                ("fps", models.FloatField(blank=True, null=True)),
+                ("exposure_time", models.CharField(blank=True, null=True)),
+                ("live_photo_cid", models.CharField(blank=True, null=True)),
+                ("time_zone", models.CharField(blank=True, null=True)),
+                ("projection_type", models.CharField(blank=True, null=True)),
+                ("profile_description", models.CharField(blank=True, null=True)),
+                ("color_space", models.CharField(blank=True, null=True)),
+                ("bits_per_sample", models.IntegerField(blank=True, null=True)),
+                ("auto_stack_id", models.CharField(blank=True, null=True)),
+                ("rating", models.IntegerField(blank=True, null=True)),
+                (
+                    "locked_properties",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.CharField(blank=True), blank=True, null=True
+                    ),
+                ),
+                (
+                    "tags",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.CharField(), blank=True, null=True
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='AssetJobStatus',
+            name="AssetJobStatus",
             fields=[
-                ('asset', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.asset')),
-                ('faces_recognized_at', models.DateTimeField(blank=True, null=True)),
-                ('metadata_extracted_at', models.DateTimeField(blank=True, null=True)),
-                ('duplicates_detected_at', models.DateTimeField(blank=True, null=True)),
-                ('ocr_at', models.DateTimeField(blank=True, null=True)),
+                (
+                    "asset",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.asset",
+                    ),
+                ),
+                ("faces_recognized_at", models.DateTimeField(blank=True, null=True)),
+                ("metadata_extracted_at", models.DateTimeField(blank=True, null=True)),
+                ("duplicates_detected_at", models.DateTimeField(blank=True, null=True)),
+                ("ocr_at", models.DateTimeField(blank=True, null=True)),
             ],
         ),
         migrations.CreateModel(
-            name='AssetKeyframe',
+            name="AssetKeyframe",
             fields=[
-                ('asset', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.asset')),
-                ('pts', django.contrib.postgres.fields.ArrayField(base_field=models.IntegerField())),
-                ('acc_duration', django.contrib.postgres.fields.ArrayField(base_field=models.IntegerField())),
-                ('own_duration', django.contrib.postgres.fields.ArrayField(base_field=models.IntegerField())),
-                ('total_duration', models.IntegerField()),
-                ('packet_count', models.IntegerField()),
-                ('output_frames', models.IntegerField()),
+                (
+                    "asset",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.asset",
+                    ),
+                ),
+                (
+                    "pts",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.IntegerField()
+                    ),
+                ),
+                (
+                    "acc_duration",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.IntegerField()
+                    ),
+                ),
+                (
+                    "own_duration",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.IntegerField()
+                    ),
+                ),
+                ("total_duration", models.IntegerField()),
+                ("packet_count", models.IntegerField()),
+                ("output_frames", models.IntegerField()),
             ],
         ),
         migrations.CreateModel(
-            name='AssetVideo',
+            name="AssetVideo",
             fields=[
-                ('asset', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.asset')),
-                ('bitrate', models.IntegerField()),
-                ('frame_count', models.IntegerField()),
-                ('time_base', models.IntegerField()),
-                ('index', models.SmallIntegerField()),
-                ('profile', models.SmallIntegerField(blank=True, null=True)),
-                ('level', models.SmallIntegerField(blank=True, null=True)),
-                ('color_primaries', models.SmallIntegerField()),
-                ('color_transfer', models.SmallIntegerField()),
-                ('color_matrix', models.SmallIntegerField()),
-                ('dv_profile', models.SmallIntegerField(blank=True, null=True)),
-                ('dv_level', models.SmallIntegerField(blank=True, null=True)),
-                ('dv_bl_signal_compatibility_id', models.SmallIntegerField(blank=True, null=True)),
-                ('codec_name', models.TextField()),
-                ('format_name', models.TextField()),
-                ('format_long_name', models.TextField()),
-                ('pixel_format', models.TextField()),
+                (
+                    "asset",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.asset",
+                    ),
+                ),
+                ("bitrate", models.IntegerField()),
+                ("frame_count", models.IntegerField()),
+                ("time_base", models.IntegerField()),
+                ("index", models.SmallIntegerField()),
+                ("profile", models.SmallIntegerField(blank=True, null=True)),
+                ("level", models.SmallIntegerField(blank=True, null=True)),
+                ("color_primaries", models.SmallIntegerField()),
+                ("color_transfer", models.SmallIntegerField()),
+                ("color_matrix", models.SmallIntegerField()),
+                ("dv_profile", models.SmallIntegerField(blank=True, null=True)),
+                ("dv_level", models.SmallIntegerField(blank=True, null=True)),
+                (
+                    "dv_bl_signal_compatibility_id",
+                    models.SmallIntegerField(blank=True, null=True),
+                ),
+                ("codec_name", models.TextField()),
+                ("format_name", models.TextField()),
+                ("format_long_name", models.TextField()),
+                ("pixel_format", models.TextField()),
             ],
         ),
         migrations.CreateModel(
-            name='OcrSearch',
+            name="OcrSearch",
             fields=[
-                ('asset', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.asset')),
-                ('text', models.TextField()),
+                (
+                    "asset",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.asset",
+                    ),
+                ),
+                ("text", models.TextField()),
             ],
         ),
         migrations.CreateModel(
-            name='SmartSearch',
+            name="SmartSearch",
             fields=[
-                ('asset', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.asset')),
-                ('embedding', models.TextField()),
+                (
+                    "asset",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.asset",
+                    ),
+                ),
+                ("embedding", models.TextField()),
             ],
         ),
         migrations.AddField(
-            model_name='album',
-            name='album_thumbnail_asset',
-            field=models.ForeignKey(db_comment='Asset ID to be used as thumbnail', null=True, on_delete=django.db.models.deletion.SET_NULL, to='core.asset'),
+            model_name="album",
+            name="album_thumbnail_asset",
+            field=models.ForeignKey(
+                db_comment="Asset ID to be used as thumbnail",
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                to="core.asset",
+            ),
         ),
         migrations.CreateModel(
-            name='FaceSearch',
+            name="FaceSearch",
             fields=[
-                ('face', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.assetface')),
-                ('embedding', models.TextField()),
+                (
+                    "face",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.assetface",
+                    ),
+                ),
+                ("embedding", models.TextField()),
             ],
         ),
         migrations.CreateModel(
-            name='AssetFile',
+            name="AssetFile",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('type', models.CharField(choices=[('fullsize', 'Full Size'), ('preview', 'Preview'), ('thumbnail', 'Thumbnail'), ('sidecar', 'Sidecar'), ('encoded_video', 'Encoded Video')])),
-                ('path', models.CharField()),
-                ('is_edited', models.BooleanField(default=False)),
-                ('is_progressive', models.BooleanField(default=False)),
-                ('is_transparent', models.BooleanField(default=False)),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("fullsize", "Full Size"),
+                            ("preview", "Preview"),
+                            ("thumbnail", "Thumbnail"),
+                            ("sidecar", "Sidecar"),
+                            ("encoded_video", "Encoded Video"),
+                        ]
+                    ),
+                ),
+                ("path", models.CharField()),
+                ("is_edited", models.BooleanField(default=False)),
+                ("is_progressive", models.BooleanField(default=False)),
+                ("is_transparent", models.BooleanField(default=False)),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='AssetMetadata',
+            name="AssetMetadata",
             fields=[
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('pk', models.CompositePrimaryKey('asset_id', 'key', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('key', models.CharField()),
-                ('value', models.JSONField()),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "asset_id",
+                        "key",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("key", models.CharField()),
+                ("value", models.JSONField()),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='AssetOcr',
+            name="AssetOcr",
             fields=[
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('x1', models.FloatField()),
-                ('y1', models.FloatField()),
-                ('x2', models.FloatField()),
-                ('y2', models.FloatField()),
-                ('x3', models.FloatField()),
-                ('y3', models.FloatField()),
-                ('x4', models.FloatField()),
-                ('y4', models.FloatField()),
-                ('box_score', models.FloatField()),
-                ('text_score', models.FloatField()),
-                ('text', models.TextField()),
-                ('is_visible', models.BooleanField(default=True)),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("x1", models.FloatField()),
+                ("y1", models.FloatField()),
+                ("x2", models.FloatField()),
+                ("y2", models.FloatField()),
+                ("x3", models.FloatField()),
+                ("y3", models.FloatField()),
+                ("x4", models.FloatField()),
+                ("y4", models.FloatField()),
+                ("box_score", models.FloatField()),
+                ("text_score", models.FloatField()),
+                ("text", models.TextField()),
+                ("is_visible", models.BooleanField(default=True)),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='FutoBackupsIntegrationsImmichConfig',
+            name="FutoBackupsIntegrationsImmichConfig",
             fields=[
-                ('repository', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.futobackupsrepositories')),
-                ('configuration', models.JSONField()),
+                (
+                    "repository",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.futobackupsrepositories",
+                    ),
+                ),
+                ("configuration", models.JSONField()),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsLocalMetrics',
+            name="FutoBackupsLocalMetrics",
             fields=[
-                ('repository', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, serialize=False, to='core.futobackupsrepositories')),
-                ('size_bytes', models.BigIntegerField()),
-                ('last_backup', models.DateTimeField(null=True)),
-                ('last_backup_status', models.TextField(null=True)),
-                ('last_backup_duration', models.IntegerField(null=True)),
+                (
+                    "repository",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        primary_key=True,
+                        serialize=False,
+                        to="core.futobackupsrepositories",
+                    ),
+                ),
+                ("size_bytes", models.BigIntegerField()),
+                ("last_backup", models.DateTimeField(null=True)),
+                ("last_backup_status", models.TextField(null=True)),
+                ("last_backup_duration", models.IntegerField(null=True)),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsRepositoryPath',
+            name="FutoBackupsRepositoryPath",
             fields=[
-                ('pk', models.CompositePrimaryKey('repository_id', 'path', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('path', models.TextField()),
-                ('repository', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.futobackupsrepositories')),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "repository_id",
+                        "path",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("path", models.TextField()),
+                (
+                    "repository",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.futobackupsrepositories",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='FutoBackupsRepositorySchedule',
+            name="FutoBackupsRepositorySchedule",
             fields=[
-                ('pk', models.CompositePrimaryKey('schedule_id', 'repository_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('repository', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.futobackupsrepositories')),
-                ('schedule', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.futobackupsschedule')),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "schedule_id",
+                        "repository_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "repository",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.futobackupsrepositories",
+                    ),
+                ),
+                (
+                    "schedule",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.futobackupsschedule",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='IntegrityReport',
+            name="IntegrityReport",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('type', models.CharField(choices=[('untracked_file', 'Untracked file'), ('missing_file', 'Missing file'), ('checksum_mismatch', 'Checksum mismatch')])),
-                ('path', models.CharField()),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('asset', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
-                ('file_asset', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='core.assetfile')),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("untracked_file", "Untracked file"),
+                            ("missing_file", "Missing file"),
+                            ("checksum_mismatch", "Checksum mismatch"),
+                        ]
+                    ),
+                ),
+                ("path", models.CharField()),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.asset",
+                    ),
+                ),
+                (
+                    "file_asset",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.assetfile",
+                    ),
+                ),
             ],
         ),
         migrations.AddField(
-            model_name='asset',
-            name='library',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='core.library'),
+            model_name="asset",
+            name="library",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                to="core.library",
+            ),
         ),
         migrations.CreateModel(
-            name='MemoryAsset',
+            name="MemoryAsset",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('pk', models.CompositePrimaryKey('memory_id', 'asset_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
-                ('memory', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.memory')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "memory_id",
+                        "asset_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
+                (
+                    "memory",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.memory"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='MemoryAssetAudit',
+            name="MemoryAssetAudit",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('asset', models.UUIDField()),
-                ('deleted_at', models.DateTimeField(auto_now_add=True)),
-                ('memory', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.memory')),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("asset", models.UUIDField()),
+                ("deleted_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "memory",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.memory"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='MoveHistory',
+            name="MoveHistory",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('entity', models.UUIDField()),
-                ('path_type', models.CharField()),
-                ('old_path', models.CharField()),
-                ('new_path', models.CharField()),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("entity", models.UUIDField()),
+                ("path_type", models.CharField()),
+                ("old_path", models.CharField()),
+                ("new_path", models.CharField()),
             ],
             options={
-                'constraints': [models.UniqueConstraint(fields=('entity', 'path_type'), name='UQ_entityId_pathType'), models.UniqueConstraint(fields=('new_path',), name='UQ_newPath')],
+                "constraints": [
+                    models.UniqueConstraint(
+                        fields=("entity", "path_type"), name="UQ_entityId_pathType"
+                    ),
+                    models.UniqueConstraint(fields=("new_path",), name="UQ_newPath"),
+                ],
             },
         ),
         migrations.CreateModel(
-            name='PersonGroup',
+            name="PersonGroup",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('create_id', models.UUIDField(default=uuid.uuid7)),
-                ('cluster_group', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.clustergroup')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("create_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "cluster_group",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.clustergroup",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
-            },
-        ),
-        migrations.AddField(
-            model_name='assetface',
-            name='person_group',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='core.persongroup'),
-        ),
-        migrations.CreateModel(
-            name='Plugin',
-            fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('enabled', models.BooleanField(default=True)),
-                ('name', models.CharField()),
-                ('version', models.CharField()),
-                ('title', models.CharField()),
-                ('description', models.CharField()),
-                ('author', models.CharField()),
-                ('wasm_bytes', models.BinaryField()),
-                ('templates', django_pydantic_field.fields.PydanticSchemaField(config=None, default=list, encoder=django.core.serializers.json.DjangoJSONEncoder, schema=django_pydantic_field.compat.django.GenericContainer(list, (core.schemas.plugin.PluginTemplate,)))),
-                ('sha256_hash', models.BinaryField()),
-            ],
-            options={
-                'constraints': [models.UniqueConstraint(fields=('name',), name='plugin_name_uq'), models.UniqueConstraint(fields=('name', 'version'), name='plugin_name_version_uq')],
-            },
-        ),
-        migrations.CreateModel(
-            name='PluginMethod',
-            fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('name', models.CharField()),
-                ('title', models.CharField()),
-                ('description', models.CharField()),
-                ('types', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(choices=[('AssetV1', 'Asset V1')]))),
-                ('host_functions', models.BooleanField(default=False)),
-                ('allowed_hosts', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(), default=list)),
-                ('ui_hints', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(), default=list)),
-                ('plugin', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.plugin')),
-            ],
-        ),
-        migrations.CreateModel(
-            name='Session',
-            fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('token', models.BinaryField()),
-                ('expires_at', models.DateTimeField(null=True)),
-                ('device_type', models.CharField(default='')),
-                ('device_os', models.CharField(default='')),
-                ('app_version', models.CharField(null=True)),
-                ('is_pending_sync_reset', models.BooleanField(default=False)),
-                ('pin_expires_at', models.DateTimeField(null=True)),
-                ('oauth_sid', models.CharField(null=True)),
-                ('oauth_bearer_token', models.CharField(null=True)),
-                ('parent', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, to='core.session')),
-            ],
-            options={
-                'abstract': False,
-            },
-        ),
-        migrations.CreateModel(
-            name='SessionSyncCheckpoint',
-            fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('pk', models.CompositePrimaryKey('session_id', 'type', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('type', models.CharField()),
-                ('ack', models.CharField()),
-                ('session', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.session')),
-            ],
-            options={
-                'abstract': False,
-            },
-        ),
-        migrations.CreateModel(
-            name='SharedLink',
-            fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('description', models.CharField(null=True)),
-                ('key', models.BinaryField(unique=True)),
-                ('type', models.CharField()),
-                ('expires_at', models.DateTimeField(null=True)),
-                ('allow_upload', models.BooleanField(default=False)),
-                ('allow_download', models.BooleanField(default=True)),
-                ('show_exif', models.BooleanField(default=True)),
-                ('password', models.CharField(null=True)),
-                ('slug', models.CharField(null=True, unique=True)),
-                ('album', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, to='core.album')),
-            ],
-            options={
-                'abstract': False,
-            },
-        ),
-        migrations.CreateModel(
-            name='SharedLinkAsset',
-            fields=[
-                ('pk', models.CompositePrimaryKey('asset_id', 'shared_link_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
-                ('shared_link', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.sharedlink')),
-            ],
-        ),
-        migrations.CreateModel(
-            name='Stack',
-            fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('primary_asset', models.OneToOneField(on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='core.asset')),
-            ],
-            options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.AddField(
-            model_name='asset',
-            name='stack',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='core.stack'),
+            model_name="assetface",
+            name="person_group",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                to="core.persongroup",
+            ),
         ),
         migrations.CreateModel(
-            name='Tag',
+            name="Plugin",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('value', models.CharField()),
-                ('color', models.CharField(blank=True, null=True)),
-                ('parent', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='core.tag')),
-            ],
-        ),
-        migrations.CreateModel(
-            name='TagAsset',
-            fields=[
-                ('pk', models.CompositePrimaryKey('asset_id', 'tag_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
-                ('tag', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.tag')),
-            ],
-        ),
-        migrations.CreateModel(
-            name='TagClosure',
-            fields=[
-                ('pk', models.CompositePrimaryKey('id_ancestor_id', 'id_descendant_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('id_ancestor', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='tag_closure_ancestors', to='core.tag')),
-                ('id_descendant', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='tag_closure_descendants', to='core.tag')),
-            ],
-        ),
-        migrations.CreateModel(
-            name='User',
-            fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('email', models.CharField(unique=True)),
-                ('password', models.CharField(null=True)),
-                ('pin_code', models.CharField(null=True)),
-                ('profile_image_path', models.CharField(default='')),
-                ('is_admin', models.BooleanField(default=False)),
-                ('should_change_password', models.BooleanField(default=True)),
-                ('avatar_color', models.TextField(choices=[('primary', 'Primary'), ('pink', 'Pink'), ('red', 'Red'), ('yellow', 'Yellow'), ('blue', 'Blue'), ('green', 'Green'), ('purple', 'Purple'), ('orange', 'Orange'), ('gray', 'Gray'), ('amber', 'Amber')], null=True)),
-                ('deleted_at', models.DateTimeField(null=True)),
-                ('oauth_id', models.TextField(default='')),
-                ('storage_label', models.CharField(null=True, unique=True)),
-                ('name', models.CharField(default='')),
-                ('quota_size_in_bytes', models.BigIntegerField(null=True)),
-                ('quota_usage_in_bytes', models.BigIntegerField(default=0)),
-                ('status', models.CharField(choices=[('active', 'Active'), ('removing', 'Removing'), ('deleted', 'Deleted')], default='active')),
-                ('profile_changed_at', models.DateTimeField(default=django.utils.timezone.now)),
-                ('cluster_group', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, to='core.clustergroup')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("enabled", models.BooleanField(default=True)),
+                ("name", models.CharField()),
+                ("version", models.CharField()),
+                ("title", models.CharField()),
+                ("description", models.CharField()),
+                ("author", models.CharField()),
+                ("wasm_bytes", models.BinaryField()),
+                (
+                    "templates",
+                    django_pydantic_field.fields.PydanticSchemaField(
+                        config=None,
+                        default=list,
+                        encoder=django.core.serializers.json.DjangoJSONEncoder,
+                        schema=django_pydantic_field.compat.django.GenericContainer(
+                            list, (core.schemas.plugin.PluginTemplate,)
+                        ),
+                    ),
+                ),
+                ("sha256_hash", models.BinaryField()),
             ],
             options={
-                'abstract': False,
+                "constraints": [
+                    models.UniqueConstraint(fields=("name",), name="plugin_name_uq"),
+                    models.UniqueConstraint(
+                        fields=("name", "version"), name="plugin_name_version_uq"
+                    ),
+                ],
+            },
+        ),
+        migrations.CreateModel(
+            name="PluginMethod",
+            fields=[
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("name", models.CharField()),
+                ("title", models.CharField()),
+                ("description", models.CharField()),
+                (
+                    "types",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.CharField(choices=[("AssetV1", "Asset V1")])
+                    ),
+                ),
+                ("host_functions", models.BooleanField(default=False)),
+                (
+                    "allowed_hosts",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.CharField(), default=list
+                    ),
+                ),
+                (
+                    "ui_hints",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.CharField(), default=list
+                    ),
+                ),
+                (
+                    "plugin",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.plugin"
+                    ),
+                ),
+            ],
+        ),
+        migrations.CreateModel(
+            name="Session",
+            fields=[
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("token", models.BinaryField()),
+                ("expires_at", models.DateTimeField(null=True)),
+                ("device_type", models.CharField(default="")),
+                ("device_os", models.CharField(default="")),
+                ("app_version", models.CharField(null=True)),
+                ("is_pending_sync_reset", models.BooleanField(default=False)),
+                ("pin_expires_at", models.DateTimeField(null=True)),
+                ("oauth_sid", models.CharField(null=True)),
+                ("oauth_bearer_token", models.CharField(null=True)),
+                (
+                    "parent",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.session",
+                    ),
+                ),
+            ],
+            options={
+                "abstract": False,
+            },
+        ),
+        migrations.CreateModel(
+            name="SessionSyncCheckpoint",
+            fields=[
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "session_id",
+                        "type",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("type", models.CharField()),
+                ("ack", models.CharField()),
+                (
+                    "session",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.session"
+                    ),
+                ),
+            ],
+            options={
+                "abstract": False,
+            },
+        ),
+        migrations.CreateModel(
+            name="SharedLink",
+            fields=[
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("description", models.CharField(null=True)),
+                ("key", models.BinaryField(unique=True)),
+                ("type", models.CharField()),
+                ("expires_at", models.DateTimeField(null=True)),
+                ("allow_upload", models.BooleanField(default=False)),
+                ("allow_download", models.BooleanField(default=True)),
+                ("show_exif", models.BooleanField(default=True)),
+                ("password", models.CharField(null=True)),
+                ("slug", models.CharField(null=True, unique=True)),
+                (
+                    "album",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.album",
+                    ),
+                ),
+            ],
+            options={
+                "abstract": False,
+            },
+        ),
+        migrations.CreateModel(
+            name="SharedLinkAsset",
+            fields=[
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "asset_id",
+                        "shared_link_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
+                (
+                    "shared_link",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.sharedlink",
+                    ),
+                ),
+            ],
+        ),
+        migrations.CreateModel(
+            name="Stack",
+            fields=[
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                (
+                    "primary_asset",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="+",
+                        to="core.asset",
+                    ),
+                ),
+            ],
+            options={
+                "abstract": False,
             },
         ),
         migrations.AddField(
-            model_name='tag',
-            name='user',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user'),
+            model_name="asset",
+            name="stack",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                to="core.stack",
+            ),
+        ),
+        migrations.CreateModel(
+            name="Tag",
+            fields=[
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("value", models.CharField()),
+                ("color", models.CharField(blank=True, null=True)),
+                (
+                    "parent",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.tag",
+                    ),
+                ),
+            ],
+        ),
+        migrations.CreateModel(
+            name="TagAsset",
+            fields=[
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "asset_id",
+                        "tag_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
+                (
+                    "tag",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.tag"
+                    ),
+                ),
+            ],
+        ),
+        migrations.CreateModel(
+            name="TagClosure",
+            fields=[
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "id_ancestor_id",
+                        "id_descendant_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "id_ancestor",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="tag_closure_ancestors",
+                        to="core.tag",
+                    ),
+                ),
+                (
+                    "id_descendant",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="tag_closure_descendants",
+                        to="core.tag",
+                    ),
+                ),
+            ],
+        ),
+        migrations.CreateModel(
+            name="User",
+            fields=[
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("email", models.CharField(unique=True)),
+                ("password", models.CharField(null=True)),
+                ("pin_code", models.CharField(null=True)),
+                ("profile_image_path", models.CharField(default="")),
+                ("is_admin", models.BooleanField(default=False)),
+                ("should_change_password", models.BooleanField(default=True)),
+                (
+                    "avatar_color",
+                    models.TextField(
+                        choices=[
+                            ("primary", "Primary"),
+                            ("pink", "Pink"),
+                            ("red", "Red"),
+                            ("yellow", "Yellow"),
+                            ("blue", "Blue"),
+                            ("green", "Green"),
+                            ("purple", "Purple"),
+                            ("orange", "Orange"),
+                            ("gray", "Gray"),
+                            ("amber", "Amber"),
+                        ],
+                        null=True,
+                    ),
+                ),
+                ("deleted_at", models.DateTimeField(null=True)),
+                ("oauth_id", models.TextField(default="")),
+                ("storage_label", models.CharField(null=True, unique=True)),
+                ("name", models.CharField(default="")),
+                ("quota_size_in_bytes", models.BigIntegerField(null=True)),
+                ("quota_usage_in_bytes", models.BigIntegerField(default=0)),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("active", "Active"),
+                            ("removing", "Removing"),
+                            ("deleted", "Deleted"),
+                        ],
+                        default="active",
+                    ),
+                ),
+                (
+                    "profile_changed_at",
+                    models.DateTimeField(default=django.utils.timezone.now),
+                ),
+                (
+                    "cluster_group",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        to="core.clustergroup",
+                    ),
+                ),
+            ],
+            options={
+                "abstract": False,
+            },
         ),
         migrations.AddField(
-            model_name='stack',
-            name='owner',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user'),
+            model_name="tag",
+            name="user",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="core.user"
+            ),
         ),
         migrations.AddField(
-            model_name='sharedlink',
-            name='user',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user'),
+            model_name="stack",
+            name="owner",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="core.user"
+            ),
         ),
         migrations.AddField(
-            model_name='session',
-            name='user',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user'),
+            model_name="sharedlink",
+            name="user",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="core.user"
+            ),
+        ),
+        migrations.AddField(
+            model_name="session",
+            name="user",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="core.user"
+            ),
         ),
         migrations.CreateModel(
-            name='PersonUser',
+            name="PersonUser",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('pk', models.CompositePrimaryKey('person_group_id', 'shared_by_id', 'shared_with_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('person_group_id', models.UUIDField()),
-                ('shared_by_id', models.UUIDField()),
-                ('role', models.CharField(choices=[('read', 'Read'), ('write', 'Write'), ('admin', 'Admin')])),
-                ('shared_with', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "person_group_id",
+                        "shared_by_id",
+                        "shared_with_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("person_group_id", models.UUIDField()),
+                ("shared_by_id", models.UUIDField()),
+                (
+                    "role",
+                    models.CharField(
+                        choices=[
+                            ("read", "Read"),
+                            ("write", "Write"),
+                            ("admin", "Admin"),
+                        ]
+                    ),
+                ),
+                (
+                    "shared_with",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Person',
+            name="Person",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('pk', models.CompositePrimaryKey('owner_id', 'person_group_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('name', models.CharField(default='')),
-                ('thumbnail_path', models.CharField(default='')),
-                ('is_hidden', models.BooleanField(default=False)),
-                ('birth_date', models.DateField(null=True)),
-                ('is_favorite', models.BooleanField(default=False)),
-                ('color', models.CharField(null=True)),
-                ('face_asset', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, to='core.assetface')),
-                ('person_group', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.persongroup')),
-                ('owner', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "owner_id",
+                        "person_group_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("name", models.CharField(default="")),
+                ("thumbnail_path", models.CharField(default="")),
+                ("is_hidden", models.BooleanField(default=False)),
+                ("birth_date", models.DateField(null=True)),
+                ("is_favorite", models.BooleanField(default=False)),
+                ("color", models.CharField(null=True)),
+                (
+                    "face_asset",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to="core.assetface",
+                    ),
+                ),
+                (
+                    "person_group",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.persongroup",
+                    ),
+                ),
+                (
+                    "owner",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='Passkey',
+            name="Passkey",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('name', models.CharField(null=True)),
-                ('credential_id', models.CharField(unique=True)),
-                ('public_key', models.BinaryField()),
-                ('counter', models.BigIntegerField(default=0)),
-                ('transports', django.contrib.postgres.fields.ArrayField(base_field=models.CharField())),
-                ('backed_up', models.BooleanField(default=False)),
-                ('device_type', models.CharField()),
-                ('used_at', models.DateTimeField(null=True)),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("name", models.CharField(null=True)),
+                ("credential_id", models.CharField(unique=True)),
+                ("public_key", models.BinaryField()),
+                ("counter", models.BigIntegerField(default=0)),
+                (
+                    "transports",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.CharField()
+                    ),
+                ),
+                ("backed_up", models.BooleanField(default=False)),
+                ("device_type", models.CharField()),
+                ("used_at", models.DateTimeField(null=True)),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='Partner',
+            name="Partner",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('pk', models.CompositePrimaryKey('shared_by_id', 'shared_with_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('create_id', models.UUIDField(default=uuid.uuid7)),
-                ('in_timeline', models.BooleanField(default=False)),
-                ('shared_by', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='partners_shared_by', to='core.user')),
-                ('shared_with', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='partners_shared_with', to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "shared_by_id",
+                        "shared_with_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("create_id", models.UUIDField(default=uuid.uuid7)),
+                ("in_timeline", models.BooleanField(default=False)),
+                (
+                    "shared_by",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="partners_shared_by",
+                        to="core.user",
+                    ),
+                ),
+                (
+                    "shared_with",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="partners_shared_with",
+                        to="core.user",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='Notification',
+            name="Notification",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('deleted_at', models.DateTimeField(blank=True, null=True)),
-                ('level', models.CharField(choices=[('success', 'Success'), ('error', 'Error'), ('warning', 'Warning'), ('info', 'Info')], default='info')),
-                ('type', models.CharField(default='info')),
-                ('data', models.JSONField(blank=True, null=True)),
-                ('title', models.CharField()),
-                ('description', models.TextField(blank=True, null=True)),
-                ('read_at', models.DateTimeField(blank=True, null=True)),
-                ('user', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("deleted_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "level",
+                    models.CharField(
+                        choices=[
+                            ("success", "Success"),
+                            ("error", "Error"),
+                            ("warning", "Warning"),
+                            ("info", "Info"),
+                        ],
+                        default="info",
+                    ),
+                ),
+                ("type", models.CharField(default="info")),
+                ("data", models.JSONField(blank=True, null=True)),
+                ("title", models.CharField()),
+                ("description", models.TextField(blank=True, null=True)),
+                ("read_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "user",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.user",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.AddField(
-            model_name='memory',
-            name='owner',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user'),
+            model_name="memory",
+            name="owner",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="core.user"
+            ),
         ),
         migrations.AddField(
-            model_name='library',
-            name='owner',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user'),
+            model_name="library",
+            name="owner",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="core.user"
+            ),
         ),
         migrations.CreateModel(
-            name='ClusterGroupRequest',
+            name="ClusterGroupRequest",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('cluster_group', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.clustergroup')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                (
+                    "cluster_group",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.clustergroup",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='AuthChallenge',
+            name="AuthChallenge",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('type', models.CharField()),
-                ('challenge', models.CharField(unique=True)),
-                ('expires_at', models.DateTimeField()),
-                ('user', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("type", models.CharField()),
+                ("challenge", models.CharField(unique=True)),
+                ("expires_at", models.DateTimeField()),
+                (
+                    "user",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.user",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.AddField(
-            model_name='asset',
-            name='owner',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user'),
+            model_name="asset",
+            name="owner",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="core.user"
+            ),
         ),
         migrations.CreateModel(
-            name='ApiKey',
+            name="ApiKey",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('name', models.CharField()),
-                ('key', models.BinaryField()),
-                ('permissions', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(choices=[('all', 'All'), ('activity.create', 'Activity Create'), ('activity.read', 'Activity Read'), ('activity.update', 'Activity Update'), ('activity.delete', 'Activity Delete'), ('activity.statistics', 'Activity Statistics'), ('apiKey.create', 'Api Key Create'), ('apiKey.read', 'Api Key Read'), ('apiKey.update', 'Api Key Update'), ('apiKey.delete', 'Api Key Delete'), ('apiKey.rotate', 'Api Key Rotate'), ('asset.read', 'Asset Read'), ('asset.update', 'Asset Update'), ('asset.delete', 'Asset Delete'), ('asset.statistics', 'Asset Statistics'), ('asset.share', 'Asset Share'), ('asset.view', 'Asset View'), ('asset.download', 'Asset Download'), ('asset.upload', 'Asset Upload'), ('asset.copy', 'Asset Copy'), ('asset.derive', 'Asset Derive'), ('assetFile.read', 'Asset File Read'), ('assetFile.delete', 'Asset File Delete'), ('assetFile.download', 'Asset File Download'), ('asset.edit.get', 'Asset Edit Get'), ('asset.edit.create', 'Asset Edit Create'), ('asset.edit.delete', 'Asset Edit Delete'), ('album.create', 'Album Create'), ('album.read', 'Album Read'), ('album.update', 'Album Update'), ('album.delete', 'Album Delete'), ('album.statistics', 'Album Statistics'), ('album.share', 'Album Share'), ('album.download', 'Album Download'), ('albumAsset.create', 'Album Asset Create'), ('albumAsset.delete', 'Album Asset Delete'), ('albumUser.create', 'Album User Create'), ('albumUser.update', 'Album User Update'), ('albumUser.delete', 'Album User Delete'), ('auth.changePassword', 'Auth Change Password'), ('authDevice.delete', 'Auth Device Delete'), ('archive.read', 'Archive Read'), ('backup.list', 'Backup List'), ('backup.download', 'Backup Download'), ('backup.upload', 'Backup Upload'), ('backup.delete', 'Backup Delete'), ('clusterGroup.read', 'Cluster Group Read'), ('clusterGroup.leave', 'Cluster Group Leave'), ('clusterGroup.admin', 'Cluster Group Admin'), ('clusterGroupRequest.create', 'Cluster Group Request Create'), ('clusterGroupRequest.read', 'Cluster Group Request Read'), ('clusterGroupRequest.delete', 'Cluster Group Request Delete'), ('adminConfig.read', 'Admin Config Read'), ('adminConfig.update', 'Admin Config Update'), ('userConfig.read', 'User Config Read'), ('duplicate.read', 'Duplicate Read'), ('duplicate.delete', 'Duplicate Delete'), ('face.create', 'Face Create'), ('face.read', 'Face Read'), ('face.update', 'Face Update'), ('face.delete', 'Face Delete'), ('folder.read', 'Folder Read'), ('job.create', 'Job Create'), ('job.read', 'Job Read'), ('library.create', 'Library Create'), ('library.read', 'Library Read'), ('library.update', 'Library Update'), ('library.delete', 'Library Delete'), ('library.statistics', 'Library Statistics'), ('timeline.read', 'Timeline Read'), ('timeline.download', 'Timeline Download'), ('maintenance', 'Maintenance'), ('map.read', 'Map Read'), ('map.search', 'Map Search'), ('memory.create', 'Memory Create'), ('memory.read', 'Memory Read'), ('memory.update', 'Memory Update'), ('memory.delete', 'Memory Delete'), ('memory.statistics', 'Memory Statistics'), ('memoryAsset.create', 'Memory Asset Create'), ('memoryAsset.delete', 'Memory Asset Delete'), ('notification.create', 'Notification Create'), ('notification.read', 'Notification Read'), ('notification.update', 'Notification Update'), ('notification.delete', 'Notification Delete'), ('partner.create', 'Partner Create'), ('partner.read', 'Partner Read'), ('partner.update', 'Partner Update'), ('partner.delete', 'Partner Delete'), ('passkey.read', 'Passkey Read'), ('passkey.update', 'Passkey Update'), ('passkey.delete', 'Passkey Delete'), ('person.create', 'Person Create'), ('person.read', 'Person Read'), ('person.update', 'Person Update'), ('person.delete', 'Person Delete'), ('person.statistics', 'Person Statistics'), ('person.merge', 'Person Merge'), ('person.reassign', 'Person Reassign'), ('pinCode.create', 'Pin Code Create'), ('pinCode.update', 'Pin Code Update'), ('pinCode.delete', 'Pin Code Delete'), ('plugin.create', 'Plugin Create'), ('plugin.read', 'Plugin Read'), ('plugin.update', 'Plugin Update'), ('plugin.delete', 'Plugin Delete'), ('server.about', 'Server About'), ('server.apkLinks', 'Server Apk Links'), ('server.storage', 'Server Storage'), ('server.statistics', 'Server Statistics'), ('server.versionCheck', 'Server Version Check'), ('serverLicense.read', 'Server License Read'), ('serverLicense.update', 'Server License Update'), ('serverLicense.delete', 'Server License Delete'), ('session.create', 'Session Create'), ('session.read', 'Session Read'), ('session.update', 'Session Update'), ('session.delete', 'Session Delete'), ('session.lock', 'Session Lock'), ('sharedLink.create', 'Shared Link Create'), ('sharedLink.read', 'Shared Link Read'), ('sharedLink.update', 'Shared Link Update'), ('sharedLink.delete', 'Shared Link Delete'), ('stack.create', 'Stack Create'), ('stack.read', 'Stack Read'), ('stack.update', 'Stack Update'), ('stack.delete', 'Stack Delete'), ('sync.stream', 'Sync Stream'), ('syncCheckpoint.read', 'Sync Checkpoint Read'), ('syncCheckpoint.update', 'Sync Checkpoint Update'), ('syncCheckpoint.delete', 'Sync Checkpoint Delete'), ('systemConfig.read', 'System Config Read'), ('systemConfig.update', 'System Config Update'), ('systemMetadata.read', 'System Metadata Read'), ('systemMetadata.update', 'System Metadata Update'), ('tag.create', 'Tag Create'), ('tag.read', 'Tag Read'), ('tag.update', 'Tag Update'), ('tag.delete', 'Tag Delete'), ('tag.asset', 'Tag Asset'), ('user.read', 'User Read'), ('user.update', 'User Update'), ('userLicense.create', 'User License Create'), ('userLicense.read', 'User License Read'), ('userLicense.update', 'User License Update'), ('userLicense.delete', 'User License Delete'), ('userOnboarding.read', 'User Onboarding Read'), ('userOnboarding.update', 'User Onboarding Update'), ('userOnboarding.delete', 'User Onboarding Delete'), ('userPreference.read', 'User Preference Read'), ('userPreference.update', 'User Preference Update'), ('userProfileImage.create', 'User Profile Image Create'), ('userProfileImage.read', 'User Profile Image Read'), ('userProfileImage.update', 'User Profile Image Update'), ('userProfileImage.delete', 'User Profile Image Delete'), ('queue.read', 'Queue Read'), ('queue.update', 'Queue Update'), ('queueJob.create', 'Queue Job Create'), ('queueJob.read', 'Queue Job Read'), ('queueJob.update', 'Queue Job Update'), ('queueJob.delete', 'Queue Job Delete'), ('workflow.create', 'Workflow Create'), ('workflow.read', 'Workflow Read'), ('workflow.update', 'Workflow Update'), ('workflow.delete', 'Workflow Delete'), ('workflow.logs', 'Workflow Logs'), ('adminUser.create', 'Admin User Create'), ('adminUser.read', 'Admin User Read'), ('adminUser.update', 'Admin User Update'), ('adminUser.delete', 'Admin User Delete'), ('adminSession.read', 'Admin Session Read'), ('adminAuth.unlinkAll', 'Admin Auth Unlink All')]))),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("name", models.CharField()),
+                ("key", models.BinaryField()),
+                (
+                    "permissions",
+                    django.contrib.postgres.fields.ArrayField(
+                        base_field=models.CharField(
+                            choices=[
+                                ("all", "All"),
+                                ("activity.create", "Activity Create"),
+                                ("activity.read", "Activity Read"),
+                                ("activity.update", "Activity Update"),
+                                ("activity.delete", "Activity Delete"),
+                                ("activity.statistics", "Activity Statistics"),
+                                ("apiKey.create", "Api Key Create"),
+                                ("apiKey.read", "Api Key Read"),
+                                ("apiKey.update", "Api Key Update"),
+                                ("apiKey.delete", "Api Key Delete"),
+                                ("apiKey.rotate", "Api Key Rotate"),
+                                ("asset.read", "Asset Read"),
+                                ("asset.update", "Asset Update"),
+                                ("asset.delete", "Asset Delete"),
+                                ("asset.statistics", "Asset Statistics"),
+                                ("asset.share", "Asset Share"),
+                                ("asset.view", "Asset View"),
+                                ("asset.download", "Asset Download"),
+                                ("asset.upload", "Asset Upload"),
+                                ("asset.copy", "Asset Copy"),
+                                ("asset.derive", "Asset Derive"),
+                                ("assetFile.read", "Asset File Read"),
+                                ("assetFile.delete", "Asset File Delete"),
+                                ("assetFile.download", "Asset File Download"),
+                                ("asset.edit.get", "Asset Edit Get"),
+                                ("asset.edit.create", "Asset Edit Create"),
+                                ("asset.edit.delete", "Asset Edit Delete"),
+                                ("album.create", "Album Create"),
+                                ("album.read", "Album Read"),
+                                ("album.update", "Album Update"),
+                                ("album.delete", "Album Delete"),
+                                ("album.statistics", "Album Statistics"),
+                                ("album.share", "Album Share"),
+                                ("album.download", "Album Download"),
+                                ("albumAsset.create", "Album Asset Create"),
+                                ("albumAsset.delete", "Album Asset Delete"),
+                                ("albumUser.create", "Album User Create"),
+                                ("albumUser.update", "Album User Update"),
+                                ("albumUser.delete", "Album User Delete"),
+                                ("auth.changePassword", "Auth Change Password"),
+                                ("authDevice.delete", "Auth Device Delete"),
+                                ("archive.read", "Archive Read"),
+                                ("backup.list", "Backup List"),
+                                ("backup.download", "Backup Download"),
+                                ("backup.upload", "Backup Upload"),
+                                ("backup.delete", "Backup Delete"),
+                                ("clusterGroup.read", "Cluster Group Read"),
+                                ("clusterGroup.leave", "Cluster Group Leave"),
+                                ("clusterGroup.admin", "Cluster Group Admin"),
+                                (
+                                    "clusterGroupRequest.create",
+                                    "Cluster Group Request Create",
+                                ),
+                                (
+                                    "clusterGroupRequest.read",
+                                    "Cluster Group Request Read",
+                                ),
+                                (
+                                    "clusterGroupRequest.delete",
+                                    "Cluster Group Request Delete",
+                                ),
+                                ("adminConfig.read", "Admin Config Read"),
+                                ("adminConfig.update", "Admin Config Update"),
+                                ("userConfig.read", "User Config Read"),
+                                ("duplicate.read", "Duplicate Read"),
+                                ("duplicate.delete", "Duplicate Delete"),
+                                ("face.create", "Face Create"),
+                                ("face.read", "Face Read"),
+                                ("face.update", "Face Update"),
+                                ("face.delete", "Face Delete"),
+                                ("folder.read", "Folder Read"),
+                                ("job.create", "Job Create"),
+                                ("job.read", "Job Read"),
+                                ("library.create", "Library Create"),
+                                ("library.read", "Library Read"),
+                                ("library.update", "Library Update"),
+                                ("library.delete", "Library Delete"),
+                                ("library.statistics", "Library Statistics"),
+                                ("timeline.read", "Timeline Read"),
+                                ("timeline.download", "Timeline Download"),
+                                ("maintenance", "Maintenance"),
+                                ("map.read", "Map Read"),
+                                ("map.search", "Map Search"),
+                                ("memory.create", "Memory Create"),
+                                ("memory.read", "Memory Read"),
+                                ("memory.update", "Memory Update"),
+                                ("memory.delete", "Memory Delete"),
+                                ("memory.statistics", "Memory Statistics"),
+                                ("memoryAsset.create", "Memory Asset Create"),
+                                ("memoryAsset.delete", "Memory Asset Delete"),
+                                ("notification.create", "Notification Create"),
+                                ("notification.read", "Notification Read"),
+                                ("notification.update", "Notification Update"),
+                                ("notification.delete", "Notification Delete"),
+                                ("partner.create", "Partner Create"),
+                                ("partner.read", "Partner Read"),
+                                ("partner.update", "Partner Update"),
+                                ("partner.delete", "Partner Delete"),
+                                ("passkey.read", "Passkey Read"),
+                                ("passkey.update", "Passkey Update"),
+                                ("passkey.delete", "Passkey Delete"),
+                                ("person.create", "Person Create"),
+                                ("person.read", "Person Read"),
+                                ("person.update", "Person Update"),
+                                ("person.delete", "Person Delete"),
+                                ("person.statistics", "Person Statistics"),
+                                ("person.merge", "Person Merge"),
+                                ("person.reassign", "Person Reassign"),
+                                ("pinCode.create", "Pin Code Create"),
+                                ("pinCode.update", "Pin Code Update"),
+                                ("pinCode.delete", "Pin Code Delete"),
+                                ("plugin.create", "Plugin Create"),
+                                ("plugin.read", "Plugin Read"),
+                                ("plugin.update", "Plugin Update"),
+                                ("plugin.delete", "Plugin Delete"),
+                                ("server.about", "Server About"),
+                                ("server.apkLinks", "Server Apk Links"),
+                                ("server.storage", "Server Storage"),
+                                ("server.statistics", "Server Statistics"),
+                                ("server.versionCheck", "Server Version Check"),
+                                ("serverLicense.read", "Server License Read"),
+                                ("serverLicense.update", "Server License Update"),
+                                ("serverLicense.delete", "Server License Delete"),
+                                ("session.create", "Session Create"),
+                                ("session.read", "Session Read"),
+                                ("session.update", "Session Update"),
+                                ("session.delete", "Session Delete"),
+                                ("session.lock", "Session Lock"),
+                                ("sharedLink.create", "Shared Link Create"),
+                                ("sharedLink.read", "Shared Link Read"),
+                                ("sharedLink.update", "Shared Link Update"),
+                                ("sharedLink.delete", "Shared Link Delete"),
+                                ("stack.create", "Stack Create"),
+                                ("stack.read", "Stack Read"),
+                                ("stack.update", "Stack Update"),
+                                ("stack.delete", "Stack Delete"),
+                                ("sync.stream", "Sync Stream"),
+                                ("syncCheckpoint.read", "Sync Checkpoint Read"),
+                                ("syncCheckpoint.update", "Sync Checkpoint Update"),
+                                ("syncCheckpoint.delete", "Sync Checkpoint Delete"),
+                                ("systemConfig.read", "System Config Read"),
+                                ("systemConfig.update", "System Config Update"),
+                                ("systemMetadata.read", "System Metadata Read"),
+                                ("systemMetadata.update", "System Metadata Update"),
+                                ("tag.create", "Tag Create"),
+                                ("tag.read", "Tag Read"),
+                                ("tag.update", "Tag Update"),
+                                ("tag.delete", "Tag Delete"),
+                                ("tag.asset", "Tag Asset"),
+                                ("user.read", "User Read"),
+                                ("user.update", "User Update"),
+                                ("userLicense.create", "User License Create"),
+                                ("userLicense.read", "User License Read"),
+                                ("userLicense.update", "User License Update"),
+                                ("userLicense.delete", "User License Delete"),
+                                ("userOnboarding.read", "User Onboarding Read"),
+                                ("userOnboarding.update", "User Onboarding Update"),
+                                ("userOnboarding.delete", "User Onboarding Delete"),
+                                ("userPreference.read", "User Preference Read"),
+                                ("userPreference.update", "User Preference Update"),
+                                (
+                                    "userProfileImage.create",
+                                    "User Profile Image Create",
+                                ),
+                                ("userProfileImage.read", "User Profile Image Read"),
+                                (
+                                    "userProfileImage.update",
+                                    "User Profile Image Update",
+                                ),
+                                (
+                                    "userProfileImage.delete",
+                                    "User Profile Image Delete",
+                                ),
+                                ("queue.read", "Queue Read"),
+                                ("queue.update", "Queue Update"),
+                                ("queueJob.create", "Queue Job Create"),
+                                ("queueJob.read", "Queue Job Read"),
+                                ("queueJob.update", "Queue Job Update"),
+                                ("queueJob.delete", "Queue Job Delete"),
+                                ("workflow.create", "Workflow Create"),
+                                ("workflow.read", "Workflow Read"),
+                                ("workflow.update", "Workflow Update"),
+                                ("workflow.delete", "Workflow Delete"),
+                                ("workflow.logs", "Workflow Logs"),
+                                ("adminUser.create", "Admin User Create"),
+                                ("adminUser.read", "Admin User Read"),
+                                ("adminUser.update", "Admin User Update"),
+                                ("adminUser.delete", "Admin User Delete"),
+                                ("adminSession.read", "Admin Session Read"),
+                                ("adminAuth.unlinkAll", "Admin Auth Unlink All"),
+                            ]
+                        )
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='AlbumUser',
+            name="AlbumUser",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('pk', models.CompositePrimaryKey('album_id', 'user_id', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('role', models.TextField(choices=[('editor', 'Editor'), ('owner', 'Owner'), ('viewer', 'Viewer')], default='editor')),
-                ('create_id', models.UUIDField(default=uuid.uuid7)),
-                ('album', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.album')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "album_id",
+                        "user_id",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                (
+                    "role",
+                    models.TextField(
+                        choices=[
+                            ("editor", "Editor"),
+                            ("owner", "Owner"),
+                            ("viewer", "Viewer"),
+                        ],
+                        default="editor",
+                    ),
+                ),
+                ("create_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "album",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.album"
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Activity',
+            name="Activity",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('comment', models.TextField(null=True)),
-                ('is_liked', models.BooleanField(default=False)),
-                ('album', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.albumasset')),
-                ('asset', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("comment", models.TextField(null=True)),
+                ("is_liked", models.BooleanField(default=False)),
+                (
+                    "album",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.albumasset",
+                    ),
+                ),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.asset",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='UserMetadata',
+            name="UserMetadata",
             fields=[
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('pk', models.CompositePrimaryKey('user_id', 'key', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('key', models.CharField()),
-                ('value', models.JSONField(validators=[core.models.user_metadata.validate_user_metadata_value])),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "user_id",
+                        "key",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("key", models.CharField()),
+                (
+                    "value",
+                    models.JSONField(
+                        validators=[
+                            core.models.user_metadata.validate_user_metadata_value
+                        ]
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='VideoStreamSession',
+            name="VideoStreamSession",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('expires_at', models.DateTimeField()),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("expires_at", models.DateTimeField()),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='VideoStreamVariant',
+            name="VideoStreamVariant",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('bitrate', models.IntegerField()),
-                ('codec', models.TextField(choices=[('h264', 'H264'), ('hevc', 'Hevc'), ('av1', 'Av1')])),
-                ('resolution', models.SmallIntegerField()),
-                ('session', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.videostreamsession')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("bitrate", models.IntegerField()),
+                (
+                    "codec",
+                    models.TextField(
+                        choices=[("h264", "H264"), ("hevc", "Hevc"), ("av1", "Av1")]
+                    ),
+                ),
+                ("resolution", models.SmallIntegerField()),
+                (
+                    "session",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.videostreamsession",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='VideoStreamSegment',
+            name="VideoStreamSegment",
             fields=[
-                ('pk', models.CompositePrimaryKey('variant_id', 'index', blank=True, editable=False, primary_key=True, serialize=False)),
-                ('index', models.IntegerField()),
-                ('duration_us', models.IntegerField()),
-                ('variant', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.videostreamvariant')),
+                (
+                    "pk",
+                    models.CompositePrimaryKey(
+                        "variant_id",
+                        "index",
+                        blank=True,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("index", models.IntegerField()),
+                ("duration_us", models.IntegerField()),
+                (
+                    "variant",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.videostreamvariant",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Workflow',
+            name="Workflow",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('trigger', models.CharField(choices=[('AssetCreate', 'Asset Create'), ('AssetMetadataExtraction', 'Asset Metadata Extraction'), ('AssetOcrExtraction', 'Asset Ocr Extraction'), ('AssetTagged', 'Asset Tagged')])),
-                ('name', models.CharField(null=True)),
-                ('description', models.CharField(null=True)),
-                ('enabled', models.BooleanField(default=True)),
-                ('logging', models.BooleanField(default=False)),
-                ('owner', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.user')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                (
+                    "trigger",
+                    models.CharField(
+                        choices=[
+                            ("AssetCreate", "Asset Create"),
+                            ("AssetMetadataExtraction", "Asset Metadata Extraction"),
+                            ("AssetOcrExtraction", "Asset Ocr Extraction"),
+                            ("AssetTagged", "Asset Tagged"),
+                        ]
+                    ),
+                ),
+                ("name", models.CharField(null=True)),
+                ("description", models.CharField(null=True)),
+                ("enabled", models.BooleanField(default=True)),
+                ("logging", models.BooleanField(default=False)),
+                (
+                    "owner",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.user"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='WorkflowStep',
+            name="WorkflowStep",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('enabled', models.BooleanField(default=True)),
-                ('config', models.JSONField(null=True, validators=[core.models.workflow_step.validate_workflow_step_config])),
-                ('order', models.IntegerField()),
-                ('plugin_method', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.pluginmethod')),
-                ('workflow', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.workflow')),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                ("enabled", models.BooleanField(default=True)),
+                (
+                    "config",
+                    models.JSONField(
+                        null=True,
+                        validators=[
+                            core.models.workflow_step.validate_workflow_step_config
+                        ],
+                    ),
+                ),
+                ("order", models.IntegerField()),
+                (
+                    "plugin_method",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="core.pluginmethod",
+                    ),
+                ),
+                (
+                    "workflow",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.workflow"
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='WorkflowLog',
+            name="WorkflowLog",
             fields=[
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('id', models.UUIDField(default=uuid.uuid4, primary_key=True, serialize=False)),
-                ('result', models.CharField(choices=[('completed', 'Completed'), ('halted', 'Halted'), ('error', 'Error')])),
-                ('trigger_data_id', models.UUIDField(null=True)),
-                ('run_id', models.UUIDField()),
-                ('workflow', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.workflow')),
-                ('workflow_step', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, to='core.workflowstep')),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4, primary_key=True, serialize=False
+                    ),
+                ),
+                (
+                    "result",
+                    models.CharField(
+                        choices=[
+                            ("completed", "Completed"),
+                            ("halted", "Halted"),
+                            ("error", "Error"),
+                        ]
+                    ),
+                ),
+                ("trigger_data_id", models.UUIDField(null=True)),
+                ("run_id", models.UUIDField()),
+                (
+                    "workflow",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.workflow"
+                    ),
+                ),
+                (
+                    "workflow_step",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to="core.workflowstep",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='AssetEdit',
+            name="AssetEdit",
             fields=[
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('update_id', models.UUIDField(default=uuid.uuid7)),
-                ('id', models.UUIDField(default=uuid.uuid7, primary_key=True, serialize=False)),
-                ('action', models.CharField()),
-                ('parameters', models.JSONField()),
-                ('sequence', models.IntegerField()),
-                ('asset', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.asset')),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("update_id", models.UUIDField(default=uuid.uuid7)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid7, primary_key=True, serialize=False
+                    ),
+                ),
+                ("action", models.CharField()),
+                ("parameters", models.JSONField()),
+                ("sequence", models.IntegerField()),
+                (
+                    "asset",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="core.asset"
+                    ),
+                ),
             ],
             options={
-                'constraints': [models.UniqueConstraint(fields=('asset', 'sequence'), name='asset_edit_assetId_sequence_uniq')],
+                "constraints": [
+                    models.UniqueConstraint(
+                        fields=("asset", "sequence"),
+                        name="asset_edit_assetId_sequence_uniq",
+                    )
+                ],
             },
         ),
         migrations.AddConstraint(
-            model_name='assetfile',
-            constraint=models.UniqueConstraint(fields=('asset', 'type', 'is_edited'), name='asset_file_assetId_type_isEdited_uniq'),
+            model_name="assetfile",
+            constraint=models.UniqueConstraint(
+                fields=("asset", "type", "is_edited"),
+                name="asset_file_assetId_type_isEdited_uniq",
+            ),
         ),
         migrations.AddField(
-            model_name='futobackupsintegrationsimmichconfig',
-            name='schedule',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, to='core.futobackupsschedule'),
+            model_name="futobackupsintegrationsimmichconfig",
+            name="schedule",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.DO_NOTHING,
+                to="core.futobackupsschedule",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='integrityreport',
-            constraint=models.UniqueConstraint(fields=('type', 'path'), name='integrity_report_type_path_key'),
+            model_name="integrityreport",
+            constraint=models.UniqueConstraint(
+                fields=("type", "path"), name="integrity_report_type_path_key"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='pluginmethod',
-            constraint=models.UniqueConstraint(fields=('plugin', 'name'), name='plugin_method_pluginId_name_uq'),
+            model_name="pluginmethod",
+            constraint=models.UniqueConstraint(
+                fields=("plugin", "name"), name="plugin_method_pluginId_name_uq"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='tag',
-            constraint=models.UniqueConstraint(fields=('user', 'value'), name='tag_user_id_value_key'),
+            model_name="tag",
+            constraint=models.UniqueConstraint(
+                fields=("user", "value"), name="tag_user_id_value_key"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='personuser',
-            constraint=models.CheckConstraint(condition=models.Q(('shared_by_id', models.F('shared_with_id')), _negated=True), name='person_user_sharedBy_sharedWith_chk'),
+            model_name="personuser",
+            constraint=models.CheckConstraint(
+                condition=models.Q(
+                    ("shared_by_id", models.F("shared_with_id")), _negated=True
+                ),
+                name="person_user_sharedBy_sharedWith_chk",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='clustergrouprequest',
-            constraint=models.UniqueConstraint(fields=('cluster_group', 'user'), name='cluster_group_request_cluster_group_id_user_id_key'),
+            model_name="clustergrouprequest",
+            constraint=models.UniqueConstraint(
+                fields=("cluster_group", "user"),
+                name="cluster_group_request_cluster_group_id_user_id_key",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='asset',
-            constraint=models.UniqueConstraint(condition=models.Q(('library__isnull', True)), fields=('owner', 'checksum'), name='ASSET_CHECKSUM_CONSTRAINT'),
+            model_name="asset",
+            constraint=models.UniqueConstraint(
+                condition=models.Q(("library__isnull", True)),
+                fields=("owner", "checksum"),
+                name="ASSET_CHECKSUM_CONSTRAINT",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='asset',
-            constraint=models.UniqueConstraint(condition=models.Q(('library__isnull', False)), fields=('owner', 'library', 'checksum'), name='asset_owner_library_checksum_idx'),
+            model_name="asset",
+            constraint=models.UniqueConstraint(
+                condition=models.Q(("library__isnull", False)),
+                fields=("owner", "library", "checksum"),
+                name="asset_owner_library_checksum_idx",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='albumuser',
-            constraint=models.UniqueConstraint(condition=models.Q(('role', 'owner')), fields=('album',), name='album_user_unique_owner'),
+            model_name="albumuser",
+            constraint=models.UniqueConstraint(
+                condition=models.Q(("role", "owner")),
+                fields=("album",),
+                name="album_user_unique_owner",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='activity',
-            constraint=models.UniqueConstraint(condition=models.Q(('is_liked', True)), fields=('asset', 'user', 'album'), name='activity_like_idx'),
+            model_name="activity",
+            constraint=models.UniqueConstraint(
+                condition=models.Q(("is_liked", True)),
+                fields=("asset", "user", "album"),
+                name="activity_like_idx",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='activity',
-            constraint=models.CheckConstraint(condition=models.Q(models.Q(('comment__isnull', True), ('is_liked', True)), models.Q(('comment__isnull', False), ('is_liked', False)), _connector='OR'), name='activity_like_check'),
+            model_name="activity",
+            constraint=models.CheckConstraint(
+                condition=models.Q(
+                    models.Q(("comment__isnull", True), ("is_liked", True)),
+                    models.Q(("comment__isnull", False), ("is_liked", False)),
+                    _connector="OR",
+                ),
+                name="activity_like_check",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='videostreamvariant',
-            constraint=models.UniqueConstraint(fields=('session', 'bitrate', 'resolution', 'codec'), name='video_stream_variant_sessionId_bitrate_resolution_codec_idx'),
+            model_name="videostreamvariant",
+            constraint=models.UniqueConstraint(
+                fields=("session", "bitrate", "resolution", "codec"),
+                name="video_stream_variant_sessionId_bitrate_resolution_codec_idx",
+            ),
         ),
     ]

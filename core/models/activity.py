@@ -8,6 +8,7 @@ from core.models.user import User
 from django.db import models
 from django.db.models import Q
 
+
 class Activity(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     # id - Inherited
     # created_at - Inherited
@@ -33,15 +34,15 @@ class Activity(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
         constraints = [
             #! TODO: Missing ForeignKeyConstraint class!!
             models.UniqueConstraint(
-                fields=('asset', 'user', 'album'),
+                fields=("asset", "user", "album"),
                 condition=Q(is_liked=True),
-                name='activity_like_idx',
+                name="activity_like_idx",
             ),
             models.CheckConstraint(
                 condition=(
-                    Q(comment__isnull=True, is_liked=True) |
-                    Q(comment__isnull=False, is_liked=False)
+                    Q(comment__isnull=True, is_liked=True)
+                    | Q(comment__isnull=False, is_liked=False)
                 ),
-                name='activity_like_check',
+                name="activity_like_check",
             ),
         ]

@@ -9,8 +9,9 @@ from django.db.models.signals import post_delete
 from django.dispatch import receiver
 import uuid
 
+
 class AlbumUser(UpdateIdMixin, UpdatedAtMixin, CreatedAtMixin):
-    pk = models.CompositePrimaryKey('album_id', 'user_id')
+    pk = models.CompositePrimaryKey("album_id", "user_id")
     album = models.ForeignKey(
         Album,
         models.CASCADE,
@@ -28,11 +29,12 @@ class AlbumUser(UpdateIdMixin, UpdatedAtMixin, CreatedAtMixin):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=['album'],
+                fields=["album"],
                 condition=models.Q(role=AlbumUserRole.OWNER),
-                name='album_user_unique_owner',
+                name="album_user_unique_owner",
             ),
         ]
+
 
 class AlbumUserAudit(models.Model):
     id = models.UUIDField(default=uuid.uuid7, primary_key=True)
@@ -51,6 +53,7 @@ def album_user__delete__create_audit(sender, instance, **kwargs):
         album_id=instance.album_id,
         user_id=instance.user_id,
     )
+
 
 @receiver(post_delete, sender=AlbumUser)
 def album_user__delete__remove_album_without_owner(sender, instance, **kwargs):

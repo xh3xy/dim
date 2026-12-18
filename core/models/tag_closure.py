@@ -2,15 +2,16 @@
 from core.models.tag import Tag
 from django.db import models
 
+
 class TagClosure(models.Model):
-    pk = models.CompositePrimaryKey('id_ancestor_id', 'id_descendant_id')
+    pk = models.CompositePrimaryKey("id_ancestor_id", "id_descendant_id")
     id_ancestor = models.ForeignKey(
         Tag,
         models.DO_NOTHING,
-        related_name='tag_closure_ancestors',
+        related_name="tag_closure_ancestors",
     )
     id_descendant = models.ForeignKey(
         Tag,
         models.DO_NOTHING,
-        related_name='tag_closure_descendants',
+        related_name="tag_closure_descendants",
     )

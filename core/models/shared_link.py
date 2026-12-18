@@ -13,11 +13,7 @@ class SharedLink(UuidPrimaryMixin, CreatedAtMixin):
     # created_at - Inherited
     expires_at = models.DateTimeField(null=True)
     allow_upload = models.BooleanField(default=False)
-    album = models.ForeignKey(
-        Album,
-        models.CASCADE,
-        null=True
-    )
+    album = models.ForeignKey(Album, models.CASCADE, null=True)
     allow_download = models.BooleanField(default=True)
     show_exif = models.BooleanField(default=True)
     password = models.CharField(null=True)

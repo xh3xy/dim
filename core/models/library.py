@@ -6,6 +6,7 @@ from core.models.user import User
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
+
 class Library(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     name = models.CharField()
     owner = models.ForeignKey(User, models.CASCADE)

@@ -6,6 +6,7 @@ from core.models.mixins import UuidPrimaryMixin
 from django.db import models
 import uuid
 
+
 class PersonGroup(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     cluster_group = models.ForeignKey(
         ClusterGroup,

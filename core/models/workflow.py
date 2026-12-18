@@ -6,6 +6,7 @@ from core.models.mixins import UuidPrimaryMixin
 from core.models.user import User
 from django.db import models
 
+
 class Workflow(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     # id - Inherited
     owner = models.ForeignKey(

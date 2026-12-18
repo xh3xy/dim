@@ -10,7 +10,7 @@ import math
 
 
 class UserLicenseSchema(Schema):
-    #TODO: Better validation
+    # TODO: Better validation
     licenseKey: str
     activationKey: str
     activatedAt: utc_datetime
@@ -40,10 +40,12 @@ class UserAdminResponseSchema(UserResponseSchema):
     status: UserStatus
     license: UserLicenseSchema | None
 
+
 def email_to_avatar_color(email: str) -> UserAvatarColor:
     values = list(UserAvatarColor)
     index = sum(ord(c) for c in email) % len(values)
     return values[index]
+
 
 def map_user(user: User) -> UserResponseSchema:
     return UserResponseSchema(
@@ -55,10 +57,11 @@ def map_user(user: User) -> UserResponseSchema:
         profileChangedAt=user.profile_changed_at,
     )
 
+
 def map_admin_user(user: User):
     license: UserLicenseSchema | None = None
 
-    for metadata in user.metadata.all(): # pyright: ignore[reportAttributeAccessIssue]
+    for metadata in user.metadata.all():  # pyright: ignore[reportAttributeAccessIssue]
         if metadata.key == UserMetadataKey.LICENSE:
             license = metadata.value
 

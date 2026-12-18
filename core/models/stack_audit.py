@@ -2,6 +2,7 @@
 from django.db import models
 import uuid
 
+
 class StackAudit(models.Model):
     id = models.UUIDField(default=uuid.uuid7, primary_key=True)
     stack = models.UUIDField()

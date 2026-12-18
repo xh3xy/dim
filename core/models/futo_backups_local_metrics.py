@@ -4,13 +4,11 @@ from django.db import models
 
 class FutoBackupsLocalMetrics(models.Model):
     repository = models.OneToOneField(
-        'FutoBackupsRepositories',
+        "FutoBackupsRepositories",
         models.CASCADE,
         primary_key=True,
     )
     size_bytes = models.BigIntegerField()
     last_backup = models.DateTimeField(null=True)
     last_backup_status = models.TextField(null=True)
-    last_backup_duration = models.IntegerField(
-        null=True
-    )
+    last_backup_duration = models.IntegerField(null=True)

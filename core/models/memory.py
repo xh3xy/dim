@@ -7,10 +7,11 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
+
 class Memory(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     class Type(models.TextChoices):
-        ON_THIS_DAY = 'on_this_day', 'On this day'
-        BIRTHDAY = 'birthday', 'Birthday'
+        ON_THIS_DAY = "on_this_day", "On this day"
+        BIRTHDAY = "birthday", "Birthday"
 
     # id - Inherited
     # created_at - Inherited
@@ -30,4 +31,5 @@ class Memory(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
 @receiver(post_delete, sender=Memory)
 def memory__delete__create_audit(sender, instance, **kwargs):
     from core.models.memory_audit import MemoryAudit
+
     MemoryAudit.objects.create(memory_id=instance.id, user_id=instance.owner_id)

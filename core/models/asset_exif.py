@@ -4,6 +4,7 @@ from core.models.mixins import UpdatedAtMixin
 from core.models.mixins import UpdateIdMixin
 from django.db import models
 
+
 class AssetExif(UpdatedAtMixin, UpdateIdMixin):
     asset = models.OneToOneField(Asset, models.CASCADE, primary_key=True)
     make = models.CharField(blank=True, null=True)
@@ -23,7 +24,7 @@ class AssetExif(UpdatedAtMixin, UpdateIdMixin):
     city = models.CharField(blank=True, null=True)
     state = models.CharField(blank=True, null=True)
     country = models.CharField(blank=True, null=True)
-    description = models.TextField(default='')
+    description = models.TextField(default="")
     fps = models.FloatField(blank=True, null=True)
     exposure_time = models.CharField(blank=True, null=True)
     live_photo_cid = models.CharField(blank=True, null=True)
@@ -42,4 +43,3 @@ class AssetExif(UpdatedAtMixin, UpdateIdMixin):
         null=True,
     )
     tags = ArrayField(models.CharField(), blank=True, null=True)
-

@@ -20,7 +20,7 @@ dev = [
 distribution = false
 
 [tool.ruff]
-lint.select = ["DJ"]
+lint.select = ["DJ", "Q"]
 
 [tool.ruff.lint.isort]
 order-by-type = false

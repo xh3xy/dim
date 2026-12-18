@@ -2,5 +2,5 @@ from django.db import models
 
 
 class AssetOrder(models.TextChoices):
-    ASC = 'asc',
-    DESC = 'desc',
+    ASC = "asc"
+    DESC = "desc"

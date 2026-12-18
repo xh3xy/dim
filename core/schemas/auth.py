@@ -58,7 +58,7 @@ class LoginDetails(Schema):
 
 
 class LoginCredentialSchema(Schema):
-    #TODO: better validation
+    # TODO: better validation
     email: str
     password: str
 
@@ -66,7 +66,7 @@ class LoginCredentialSchema(Schema):
 class LoginResponseSchema(Schema):
     accessToken: str
     userId: UUID
-    #TODO: better validation
+    # TODO: better validation
     userEmail: str
     name: str
     profileImagePath: str
@@ -80,10 +80,11 @@ class SignUpSchema(Schema):
     name: str
     password: str
 
+
 def map_login_response(entity: User, accessToken: str) -> LoginResponseSchema:
     onboarding_metadata: OnboardingSchema | None = None
 
-    for metadata in entity.metadata.all(): # pyright: ignore[reportAttributeAccessIssue]
+    for metadata in entity.metadata.all():  # pyright: ignore[reportAttributeAccessIssue]
         if metadata.key == UserMetadataKey.ONBOARDING:
             onboarding_metadata = metadata.value
 

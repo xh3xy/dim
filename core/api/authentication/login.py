@@ -13,7 +13,8 @@ from django.http import HttpResponse
 from ninja.errors import HttpError
 from loguru import logger
 
-@authentication_router.post('auth/login', response=LoginResponseSchema)
+
+@authentication_router.post("auth/login", response=LoginResponseSchema)
 def login(request: HttpRequest, data: LoginCredentialSchema, response: HttpResponse):
     details = get_login_details(request)
 
@@ -24,16 +25,26 @@ def login(request: HttpRequest, data: LoginCredentialSchema, response: HttpRespo
     # }
 
     user = get_by_email(data.email)
-    is_authenticated = check_password(data.password, user.password) if user else check_password(data.password, make_password(None))
+    is_authenticated = (
+        check_password(data.password, user.password)
+        if user
+        else check_password(data.password, make_password(None))
+    )
 
     if not user or not user.password or not is_authenticated:
-        logger.warning(f'Failed login attempt for user {data.email} from ip address {details.client_ip}')
-        raise HttpError(401, 'Incorrect email or password')
+        logger.warning(
+            f"Failed login attempt for user {data.email} from ip address {details.client_ip}"
+        )
+        raise HttpError(401, "Incorrect email or password")
 
     body = create_login_response(user, details)
 
-    response.set_cookie(ImmichCookie.ACCESS_TOKEN, body.accessToken, secure=details.is_secure)
-    response.set_cookie(ImmichCookie.AUTH_TYPE, AuthType.PASSWORD, secure=details.is_secure)
-    response.set_cookie(ImmichCookie.IS_AUTHENTICATED, 'true', secure=details.is_secure)
+    response.set_cookie(
+        ImmichCookie.ACCESS_TOKEN, body.accessToken, secure=details.is_secure
+    )
+    response.set_cookie(
+        ImmichCookie.AUTH_TYPE, AuthType.PASSWORD, secure=details.is_secure
+    )
+    response.set_cookie(ImmichCookie.IS_AUTHENTICATED, "true", secure=details.is_secure)
 
     return body

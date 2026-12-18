@@ -21,48 +21,46 @@ ALLOWED_HOSTS = config.allowed_hosts
 
 # Application definition
 INSTALLED_APPS = [
-    'django.contrib.postgres',
-    'django_extensions',
-
-    'core',
-
-    'django_cleanup.apps.CleanupConfig',
+    "django.contrib.postgres",
+    "django_extensions",
+    "core",
+    "django_cleanup.apps.CleanupConfig",
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.middleware.common.CommonMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+    "django.middleware.common.CommonMiddleware",
 ]
 
-ROOT_URLCONF = 'dim.urls'
+ROOT_URLCONF = "dim.urls"
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
             ],
         },
     },
 ]
 
-ASGI_APPLICATION = 'dim.asgi.application'
+ASGI_APPLICATION = "dim.asgi.application"
 
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config.db_name,
-        'USER': config.db_user,
-        'PASSWORD': config.db_password.get_secret_value(),
-        'HOST': config.db_host,
-        'PORT': config.db_port,
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": config.db_name,
+        "USER": config.db_user,
+        "PASSWORD": config.db_password.get_secret_value(),
+        "HOST": config.db_host,
+        "PORT": config.db_port,
     }
 }
 
@@ -70,9 +68,9 @@ DATABASES = {
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = "UTC"
 
 USE_I18N = True
 
@@ -83,7 +81,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    "default": {
+        "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }

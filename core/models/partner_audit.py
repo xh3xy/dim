@@ -1,6 +1,7 @@
 from django.db import models
 import uuid
 
+
 class PartnerAudit(models.Model):
     id = models.UUIDField(default=uuid.uuid7, primary_key=True)
     shared_by_id = models.UUIDField()

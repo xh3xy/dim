@@ -1,7 +1,8 @@
 from collections.abc import Callable
 
-MEDIA_LOCATION_CANDIDATES = ['/data', '/usr/src/app/upload']
-MEDIA_LOCATION_FALLBACK = '/usr/src/app/upload'
+MEDIA_LOCATION_CANDIDATES = ["/data", "/usr/src/app/upload"]
+MEDIA_LOCATION_FALLBACK = "/usr/src/app/upload"
+
 
 def detect_media_location(
     media_location: str | None,
@@ -21,4 +22,5 @@ def detect_media_location(
 
     return MEDIA_LOCATION_FALLBACK
 
-#func getBackupsStatePath
+
+# func getBackupsStatePath

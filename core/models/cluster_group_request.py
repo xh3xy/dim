@@ -20,7 +20,7 @@ class ClusterGroupRequest(UuidPrimaryMixin, CreatedAtMixin):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=('cluster_group', 'user'),
-                name='cluster_group_request_cluster_group_id_user_id_key',
+                fields=("cluster_group", "user"),
+                name="cluster_group_request_cluster_group_id_user_id_key",
             ),
         ]

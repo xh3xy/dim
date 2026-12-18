@@ -4,6 +4,7 @@ from core.models.mixins import UpdateIdMixin
 from core.models.mixins import UuidPrimaryMixin
 from django.db import models
 
+
 class ClusterGroup(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     # id - Inherited
     name = models.CharField(blank=True, null=True)

@@ -15,9 +15,12 @@ from typing import cast
 class AuthenticatedHttpRequest(HttpRequest):
     auth: AuthSchema
 
-@authentication_router.post('auth/logout', response=LogoutResponseSchema, auth=authenticate())
+
+@authentication_router.post(
+    "auth/logout", response=LogoutResponseSchema, auth=authenticate()
+)
 def logout(request: AuthenticatedHttpRequest, response: HttpResponse):
-    auth_type = request.COOKIES.get(ImmichCookie.AUTH_TYPE, '')
+    auth_type = request.COOKIES.get(ImmichCookie.AUTH_TYPE, "")
     oauth_bearer_token = None
 
     cast(AuthSchema, request.auth)
@@ -35,5 +38,5 @@ def logout(request: AuthenticatedHttpRequest, response: HttpResponse):
 
     return LogoutResponseSchema(
         successful=True,
-        redirectUri=str(get_logout_endpoint(auth_type, oauth_bearer_token))
+        redirectUri=str(get_logout_endpoint(auth_type, oauth_bearer_token)),
     )

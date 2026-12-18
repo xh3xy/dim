@@ -4,12 +4,9 @@ from django.db import models
 
 class FutoBackupsIntegrationsImmichConfig(models.Model):
     repository = models.OneToOneField(
-        'FutoBackupsRepositories',
+        "FutoBackupsRepositories",
         models.CASCADE,
         primary_key=True,
     )
-    schedule = models.ForeignKey(
-        'FutoBackupsSchedule',
-        models.DO_NOTHING
-    )
+    schedule = models.ForeignKey("FutoBackupsSchedule", models.DO_NOTHING)
     configuration = models.JSONField()

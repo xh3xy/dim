@@ -6,17 +6,19 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
-#TODO: Better validation?
+
+# TODO: Better validation?
 def validate_user_metadata_value(value):
     if not isinstance(value, dict):
-        raise ValidationError('Value must be a JSON object')
+        raise ValidationError("Value must be a JSON object")
+
 
 class UserMetadata(UpdateIdMixin, UpdatedAtMixin):
-    pk = models.CompositePrimaryKey('user_id', 'key')
+    pk = models.CompositePrimaryKey("user_id", "key")
     user = models.ForeignKey(
         User,
         models.CASCADE,
-        related_name='metadata',
+        related_name="metadata",
     )
     key = models.CharField()
     value = models.JSONField(validators=[validate_user_metadata_value])

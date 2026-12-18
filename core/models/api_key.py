@@ -7,6 +7,7 @@ from core.models.user import User
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
+
 class ApiKey(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     name = models.CharField()
     key = models.BinaryField()
@@ -15,4 +16,3 @@ class ApiKey(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     # updated_at - Inherited
     permissions = ArrayField(models.CharField(choices=Permission.choices))
     # update_id - Inherited
-

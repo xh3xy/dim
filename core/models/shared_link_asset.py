@@ -4,7 +4,7 @@ from django.db import models
 
 
 class SharedLinkAsset(models.Model):
-    pk = models.CompositePrimaryKey('asset_id', 'shared_link_id')
+    pk = models.CompositePrimaryKey("asset_id", "shared_link_id")
     asset = models.ForeignKey(Asset, models.CASCADE)
     shared_link = models.ForeignKey(
         SharedLink,

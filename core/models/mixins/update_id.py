@@ -11,8 +11,8 @@ class UpdateIdMixin(models.Model):
     def save(self, *args, **kwargs):
         self.update_id = uuid.uuid7()
 
-        update_fields = kwargs.get('update_fields')
+        update_fields = kwargs.get("update_fields")
         if update_fields is not None:
-            kwargs['update_fields'] = {*update_fields, 'update_id'}
+            kwargs["update_fields"] = {*update_fields, "update_id"}
 
         super().save(*args, **kwargs)

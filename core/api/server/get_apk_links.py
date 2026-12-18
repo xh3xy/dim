@@ -5,13 +5,20 @@ from core.schemas.server import ServerApkLinksSchema
 from core.services.auth import authenticate
 from django.http import HttpRequest
 
-@server_router.get('server/apk-links', response=ServerApkLinksSchema, auth=authenticate(permission=Permission.SERVER_APK_LINKS))
+
+@server_router.get(
+    "server/apk-links",
+    response=ServerApkLinksSchema,
+    auth=authenticate(permission=Permission.SERVER_APK_LINKS),
+)
 def get_apk_links(request: HttpRequest):
-    BASE_URL = f'https://github.com/immich-app/immich/releases/download/v{SERVER_VERSION}'
+    BASE_URL = (
+        f"https://github.com/immich-app/immich/releases/download/v{SERVER_VERSION}"
+    )
 
     return {
-        'arm64v8a': f'{BASE_URL}/app-arm64-v8a-release.apk',
-        'armeabiv7a': f'{BASE_URL}/app-armeabi-v7a-release.apk',
-        'universal': f'{BASE_URL}/app-release.apk',
-        'x86_64': f'{BASE_URL}/app-x86_64-release.apk',
+        "arm64v8a": f"{BASE_URL}/app-arm64-v8a-release.apk",
+        "armeabiv7a": f"{BASE_URL}/app-armeabi-v7a-release.apk",
+        "universal": f"{BASE_URL}/app-release.apk",
+        "x86_64": f"{BASE_URL}/app-x86_64-release.apk",
     }

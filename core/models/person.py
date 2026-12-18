@@ -8,13 +8,14 @@ from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.indexes import OpClass
 from django.db import models
 
-#TODO: Check later
+# TODO: Check later
 # class CurrentDate(models.Func):
 #     template = 'CURRENT_DATE'
 #     output_field = models.DateField()
 
+
 class Person(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
-    pk = models.CompositePrimaryKey('owner_id', 'person_group_id')
+    pk = models.CompositePrimaryKey("owner_id", "person_group_id")
     owner = models.ForeignKey(
         User,
         models.CASCADE,
@@ -25,15 +26,11 @@ class Person(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     )
     # created_at - Inherited
     # updated_at - Inherited
-    name = models.CharField(default='')
-    thumbnail_path = models.CharField(default='')
+    name = models.CharField(default="")
+    thumbnail_path = models.CharField(default="")
     is_hidden = models.BooleanField(default=False)
     birth_date = models.DateField(null=True)
-    face_asset = models.ForeignKey(
-        AssetFace,
-        models.SET_NULL,
-        null=True
-    )
+    face_asset = models.ForeignKey(AssetFace, models.SET_NULL, null=True)
     is_favorite = models.BooleanField(default=False)
     color = models.CharField(null=True)
     # update_id - Inherited

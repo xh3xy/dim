@@ -5,12 +5,14 @@ from core.models.mixins import UpdateIdMixin
 from django.db import models
 import uuid
 
+
 class AssetFileType(models.TextChoices):
-    FULL_SIZE = 'fullsize'
-    PREVIEW = 'preview'
-    THUMBNAIL = 'thumbnail'
-    SIDECAR = 'sidecar'
-    ENCODED_VIDEO = 'encoded_video'
+    FULL_SIZE = "fullsize"
+    PREVIEW = "preview"
+    THUMBNAIL = "thumbnail"
+    SIDECAR = "sidecar"
+    ENCODED_VIDEO = "encoded_video"
+
 
 class AssetFile(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     id = models.UUIDField(default=uuid.uuid7, primary_key=True)
@@ -27,7 +29,7 @@ class AssetFile(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=('asset', 'type', 'is_edited'),
-                name='asset_file_assetId_type_isEdited_uniq',
+                fields=("asset", "type", "is_edited"),
+                name="asset_file_assetId_type_isEdited_uniq",
             ),
         ]

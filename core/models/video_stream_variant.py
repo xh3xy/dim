@@ -3,6 +3,7 @@ from core.models.mixins import UuidPrimaryMixin, CreatedAtMixin
 from core.models.video_stream_session import VideoStreamSession
 from django.db import models
 
+
 class VideoStreamVariant(UuidPrimaryMixin, CreatedAtMixin):
     # id - Inherited
     session = models.ForeignKey(
@@ -17,7 +18,7 @@ class VideoStreamVariant(UuidPrimaryMixin, CreatedAtMixin):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=('session', 'bitrate', 'resolution', 'codec'),
-                name='video_stream_variant_sessionId_bitrate_resolution_codec_idx',
+                fields=("session", "bitrate", "resolution", "codec"),
+                name="video_stream_variant_sessionId_bitrate_resolution_codec_idx",
             ),
         ]

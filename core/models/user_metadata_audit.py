@@ -1,6 +1,7 @@
 from django.db import models
 import uuid
 
+
 class UserMetadataAudit(models.Model):
     id = models.UUIDField(default=uuid.uuid7, primary_key=True)
     user_id = models.UUIDField()

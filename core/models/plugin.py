@@ -5,6 +5,7 @@ from core.models.mixins import UuidPrimaryMixin
 from django.db import models
 from django_pydantic_field import SchemaField
 
+
 class Plugin(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin):
     # id - Inherited
     enabled = models.BooleanField(default=True)
@@ -22,11 +23,11 @@ class Plugin(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=['name'],
-                name='plugin_name_uq',
+                fields=["name"],
+                name="plugin_name_uq",
             ),
             models.UniqueConstraint(
-                fields=['name', 'version'],
-                name='plugin_name_version_uq',
+                fields=["name", "version"],
+                name="plugin_name_version_uq",
             ),
         ]

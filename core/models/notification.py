@@ -5,21 +5,22 @@ from core.models.mixins import UuidPrimaryMixin
 from core.models.user import User
 from django.db import models
 
+
 class Notification(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     class Level(models.TextChoices):
-        SUCCESS = 'success', 'Success'
-        ERROR = 'error', 'Error'
-        WARNING = 'warning', 'Warning'
-        INFO = 'info', 'Info'
+        SUCCESS = "success", "Success"
+        ERROR = "error", "Error"
+        WARNING = "warning", "Warning"
+        INFO = "info", "Info"
 
     class Type(models.TextChoices):
-        JOB_FAILED = 'JobFailed', 'Job failed'
-        BACKUP_FAILED = 'BackupFailed', 'Backup failed'
-        SYSTEM_MESSAGE = 'SystemMessage', 'System message'
-        ALBUM_INVITE = 'AlbumInvite', 'Album invite'
-        ALBUM_UPDATE = 'AlbumUpdate', 'Album update'
-        CLUSTER_GROUP_REQUEST = 'ClusterGroupRequest', 'Cluster group request'
-        CUSTOM = 'Custom', 'Custom'
+        JOB_FAILED = "JobFailed", "Job failed"
+        BACKUP_FAILED = "BackupFailed", "Backup failed"
+        SYSTEM_MESSAGE = "SystemMessage", "System message"
+        ALBUM_INVITE = "AlbumInvite", "Album invite"
+        ALBUM_UPDATE = "AlbumUpdate", "Album update"
+        CLUSTER_GROUP_REQUEST = "ClusterGroupRequest", "Cluster group request"
+        CUSTOM = "Custom", "Custom"
 
     # id - Inherited
     # created_at - Inherited
@@ -28,7 +29,7 @@ class Notification(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMix
     # update_id - Inherited
     user = models.ForeignKey(User, models.CASCADE, blank=True, null=True)
     level = models.CharField(choices=Level.choices, default=Level.INFO)
-    type = models.CharField(default='info')
+    type = models.CharField(default="info")
     data = models.JSONField(blank=True, null=True)
     title = models.CharField()
     description = models.TextField(blank=True, null=True)

@@ -28,11 +28,12 @@ from django.utils import timezone
 from ninja.errors import HttpError
 from loguru import logger
 
+
 def create_login_response(
     user: User,
     login_details: LoginDetails,
     oauth_sid: str | None = None,
-    oauth_bearer_token: str | None = None
+    oauth_bearer_token: str | None = None,
 ) -> LoginResponseSchema:
     token = random_bytes_as_text(32)
     hashed = hash_sha256(token)
@@ -48,6 +49,7 @@ def create_login_response(
     )
 
     return map_login_response(user, token)
+
 
 def validate_api_key(key: str) -> AuthSchema:
     hashed = hash_sha256(key)
@@ -69,7 +71,7 @@ def validate_api_key(key: str) -> AuthSchema:
             ),
         )
 
-    raise HttpError(401, 'Invalid API key')
+    raise HttpError(401, "Invalid API key")
 
 
 def validate_session(token: str, headers: HttpHeaders) -> AuthSchema:
@@ -88,18 +90,20 @@ def validate_session(token: str, headers: HttpHeaders) -> AuthSchema:
             session.app_version = app_version
             session.device_os = device_os
             session.device_type = device_type
-            session.save(update_fields=['updated_at', 'app_version', 'device_os', 'device_type'])
+            session.save(
+                update_fields=["updated_at", "app_version", "device_os", "device_type"]
+            )
 
         has_elevated_permission = False
 
         if session.pin_expires_at:
             pin_expires_at = session.pin_expires_at
             has_elevated_permission = pin_expires_at > now
-            
+
             if has_elevated_permission and now + timedelta(minutes=5) > pin_expires_at:
                 session.pin_expires_at = now + timedelta(minutes=5)
                 session.updated_at = now
-                session.save(update_fields=['pin_expires_at', 'updated_at'])
+                session.save(update_fields=["pin_expires_at", "updated_at"])
 
         return AuthSchema(
             user=AuthUserSchema(
@@ -116,26 +120,33 @@ def validate_session(token: str, headers: HttpHeaders) -> AuthSchema:
             ),
         )
 
-    raise HttpError(401, 'Invalid user token')
+    raise HttpError(401, "Invalid user token")
+
 
 def get_bearer_token(headers: HttpHeaders):
-    scheme, _, token = headers.get('authorization', '').partition(' ')
+    scheme, _, token = headers.get("authorization", "").partition(" ")
 
-    if scheme.lower() == 'bearer' and token:
+    if scheme.lower() == "bearer" and token:
         return token
 
     return None
 
+
 def get_cookie_token(cookies: dict[str, str]):
     return cookies.get(ImmichCookie.ACCESS_TOKEN)
+
 
 def validate(request: HttpRequest) -> AuthSchema:
     headers = request.headers
     query = request.GET
     cookies = request.COOKIES
-    
-    share_key = headers.get(ImmichHeader.SHARED_LINK_KEY) or query.get(ImmichQuery.SHARED_LINK_KEY)
-    share_slug = headers.get(ImmichHeader.SHARED_LINK_SLUG) or query.get(ImmichQuery.SHARED_LINK_SLUG)
+
+    share_key = headers.get(ImmichHeader.SHARED_LINK_KEY) or query.get(
+        ImmichQuery.SHARED_LINK_KEY
+    )
+    share_slug = headers.get(ImmichHeader.SHARED_LINK_SLUG) or query.get(
+        ImmichQuery.SHARED_LINK_SLUG
+    )
     session = (
         headers.get(ImmichHeader.USER_TOKEN)
         or headers.get(ImmichHeader.SESSION_TOKEN)
@@ -147,12 +158,12 @@ def validate(request: HttpRequest) -> AuthSchema:
 
     # TODO: Implement
     if share_key:
-        #validateSharedLinkKey
+        # validateSharedLinkKey
         pass
 
-    #TODO: Implement
+    # TODO: Implement
     if share_slug:
-        #validateSharedLinkSlug
+        # validateSharedLinkSlug
         pass
 
     if session:
@@ -161,34 +172,42 @@ def validate(request: HttpRequest) -> AuthSchema:
     if api_key:
         return validate_api_key(api_key)
 
-    raise HttpError(401, 'Authentication required')
+    raise HttpError(401, "Authentication required")
+
 
 def authenticate(
     *,
     admin: bool = False,
     permission: Permission | None = None,
-    shared_link: bool = False
+    shared_link: bool = False,
 ):
     def check(request: HttpRequest) -> AuthSchema:
         authdto = validate(request)
 
         if admin and not authdto.user.is_admin:
-            logger.warning(f'Denied access to admin only route: {request.path}')
-            raise HttpError(403, 'Forbidden')
+            logger.warning(f"Denied access to admin only route: {request.path}")
+            raise HttpError(403, "Forbidden")
 
-        #TODO: Implement
-        #if authdto.shared_link
-        
-        if authdto.api_key and permission and not is_granted([permission], authdto.api_key.permissions):
-            raise HttpError(401, f'Missing required permission: {permission}')
+        # TODO: Implement
+        # if authdto.shared_link
+
+        if (
+            authdto.api_key
+            and permission
+            and not is_granted([permission], authdto.api_key.permissions)
+        ):
+            raise HttpError(401, f"Missing required permission: {permission}")
 
         return authdto
+
     return check
+
 
 def authenticate_setup(request: HttpRequest):
     if config.allow_setup and not has_admin():
         return True
-    raise HttpError(400, 'Admin setup is not available')
+    raise HttpError(400, "Admin setup is not available")
+
 
 def get_logout_endpoint(auth_type: str, oauth_bearer_token: str | None = None):
     if auth_type != AuthType.OAUTH:

@@ -4,10 +4,12 @@ from core.models.workflow import Workflow
 from django.core.exceptions import ValidationError
 from django.db import models
 
-#TODO: Better validation?
+
+# TODO: Better validation?
 def validate_workflow_step_config(value):
     if not isinstance(value, dict):
-        raise ValidationError('Config must be a JSON object')
+        raise ValidationError("Config must be a JSON object")
+
 
 class WorkflowStep(UuidPrimaryMixin):
     # id - Inherited

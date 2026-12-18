@@ -6,9 +6,9 @@ import uuid
 
 class IntegrityReport(models.Model):
     class Type(models.TextChoices):
-        UNTRACKED_FILE = 'untracked_file', 'Untracked file'
-        MISSING_FILE = 'missing_file', 'Missing file'
-        CHECKSUM_MISMATCH = 'checksum_mismatch', 'Checksum mismatch'
+        UNTRACKED_FILE = "untracked_file", "Untracked file"
+        MISSING_FILE = "missing_file", "Missing file"
+        CHECKSUM_MISMATCH = "checksum_mismatch", "Checksum mismatch"
 
     id = models.UUIDField(default=uuid.uuid7, primary_key=True)
     type = models.CharField(choices=Type.choices)
@@ -29,5 +29,7 @@ class IntegrityReport(models.Model):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=('type', 'path'), name='integrity_report_type_path_key'),
+            models.UniqueConstraint(
+                fields=("type", "path"), name="integrity_report_type_path_key"
+            ),
         ]

@@ -12,7 +12,8 @@ class MoveHistory(models.Model):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=('entity', 'path_type'), name='UQ_entityId_pathType'),
-            models.UniqueConstraint(fields=('new_path',), name='UQ_newPath'),
+            models.UniqueConstraint(
+                fields=("entity", "path_type"), name="UQ_entityId_pathType"
+            ),
+            models.UniqueConstraint(fields=("new_path",), name="UQ_newPath"),
         ]
-

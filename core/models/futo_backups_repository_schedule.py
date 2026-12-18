@@ -4,9 +4,9 @@ from django.db import models
 
 
 class FutoBackupsRepositorySchedule(models.Model):
-    pk = models.CompositePrimaryKey('schedule_id', 'repository_id')
+    pk = models.CompositePrimaryKey("schedule_id", "repository_id")
     schedule = models.ForeignKey(
-        'FutoBackupsSchedule',
+        "FutoBackupsSchedule",
         models.CASCADE,
     )
     repository = models.ForeignKey(

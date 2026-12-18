@@ -8,6 +8,7 @@ from django.db.models.signals import post_delete
 from django.dispatch import receiver
 import uuid
 
+
 class AlbumAsset(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     dim_pk = models.BigAutoField(primary_key=True)
     album = models.ForeignKey(

@@ -8,6 +8,7 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
+
 class Stack(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     # id - Inherited
     # created_at - Inherited
@@ -16,7 +17,7 @@ class Stack(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     primary_asset = models.OneToOneField(
         Asset,
         models.DO_NOTHING,
-        related_name='+',
+        related_name="+",
     )
     owner = models.ForeignKey(User, models.CASCADE)
 
@@ -24,4 +25,5 @@ class Stack(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
 @receiver(post_delete, sender=Stack)
 def stack__delete__create_audit(sender, instance, **kwargs):
     from core.models.stack_audit import StackAudit
+
     StackAudit.objects.create(stack_id=instance.id, user_id=instance.owner_id)

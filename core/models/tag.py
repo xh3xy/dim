@@ -5,6 +5,7 @@ from core.models.mixins import UuidPrimaryMixin
 from core.models.user import User
 from django.db import models
 
+
 class Tag(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     # id - Inherited
     user = models.ForeignKey(User, models.CASCADE)
@@ -13,7 +14,7 @@ class Tag(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
     # updated_at - Inherited
     color = models.CharField(blank=True, null=True)
     parent = models.ForeignKey(
-        'self',
+        "self",
         models.CASCADE,
         blank=True,
         null=True,
@@ -22,5 +23,7 @@ class Tag(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=('user', 'value'), name='tag_user_id_value_key'),
+            models.UniqueConstraint(
+                fields=("user", "value"), name="tag_user_id_value_key"
+            ),
         ]

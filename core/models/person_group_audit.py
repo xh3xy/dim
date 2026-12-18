@@ -1,6 +1,7 @@
 from django.db import models
 import uuid
 
+
 class PersonGroupAudit(models.Model):
     id = models.UUIDField(default=uuid.uuid7, primary_key=True)
     person_group_id = models.UUIDField()

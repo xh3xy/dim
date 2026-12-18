@@ -7,7 +7,10 @@ from core.services.auth import authenticate_setup
 from core.services.user import create_user
 from django.http import HttpRequest
 
-@authentication_router.post('auth/admin-sign-up', response=UserAdminResponseSchema, auth=authenticate_setup)
+
+@authentication_router.post(
+    "auth/admin-sign-up", response=UserAdminResponseSchema, auth=authenticate_setup
+)
 def sign_up_admin(request: HttpRequest, data: SignUpSchema):
     admin_user = create_user(
         User(
@@ -15,7 +18,7 @@ def sign_up_admin(request: HttpRequest, data: SignUpSchema):
             name=data.name,
             password=data.password,
             is_admin=True,
-            storage_label='admin',
+            storage_label="admin",
         )
     )
 
