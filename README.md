@@ -458,11 +458,11 @@ Here is a list of what's missing, what works, what is work-in-progress:
 
 
 <details>
-<summary>Server (2/14)</summary>
+<summary>Server (2/14) (1 WIP/Partially Working)</summary>
 
 | Method | Path | Endpoint Name | State |
 |--------|------|---------------|-------|
-| GET | /server/about | getAboutInfo | :red_square: |
+| GET | /server/about | getAboutInfo | :yellow_square: |
 | GET | /server/apk-links | getApkLinks | :green_square: |
 | GET | /server/config | getServerConfig | :red_square:  (**D**) |
 | GET | /server/features | getServerFeatures | :red_square:  (**D**) |
