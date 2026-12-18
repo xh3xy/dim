@@ -10,11 +10,17 @@ requires-python = "==3.14.*"
 readme = "README.md"
 license = "AGPL"
 
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.2",
+    "ruff>=0.17.8",
+]
 
 [tool.pdm]
 distribution = false
 
-[dependency-groups]
-dev = [
-    "django-stubs>=6.1.2",
-]
+[tool.ruff]
+lint.select = ["DJ"]
+
+[tool.ruff.lint.isort]
+order-by-type = false
