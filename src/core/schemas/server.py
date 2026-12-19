@@ -61,3 +61,11 @@ class ServerApkLinksSchema(DimResponseSchema):
 
 class ServerPingResponseSchema(DimResponseSchema):
     res: str
+
+
+class WellKnownImmichApiPath(DimResponseSchema):
+    endpoint: str
+
+
+class WellKnownImmichResponse(DimResponseSchema):
+    api: WellKnownImmichApiPath
