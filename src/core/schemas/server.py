@@ -4,6 +4,12 @@ from core.enums import ServerFeatureLevel
 from core.types.dim_response_schema import DimResponseSchema
 
 
+class ServerMediaTypesResponse(DimResponseSchema):
+    video: list[str]
+    image: list[str]
+    sidecar: list[str]
+
+
 class ServerAboutResponseSchema(DimResponseSchema):
     version: str
     version_url: str
