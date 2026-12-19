@@ -15,7 +15,6 @@ from core.services.auth import authenticate
     response=ServerAboutResponseSchema,
     auth=authenticate(permission=Permission.SERVER_ABOUT),
     exclude_none=True,
-    by_alias=True,
 )
 def get_apk_links(request: HttpRequest):
     version = f"v{SERVER_VERSION}"

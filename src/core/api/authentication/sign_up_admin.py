@@ -9,7 +9,9 @@ from core.services.user import create_user
 
 
 @authentication_router.post(
-    "auth/admin-sign-up", response=UserAdminResponseSchema, auth=authenticate_setup
+    "auth/admin-sign-up",
+    response=UserAdminResponseSchema,
+    auth=authenticate_setup,
 )
 def sign_up_admin(request: HttpRequest, data: SignUpSchema):
     admin_user = create_user(

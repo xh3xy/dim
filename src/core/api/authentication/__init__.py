@@ -1,3 +1,3 @@
 from ninja import Router
 
-authentication_router = Router(tags=["Authentication"])
+authentication_router = Router(tags=["Authentication"], by_alias=True)

@@ -11,7 +11,10 @@ from core.services.auth import create_login_response
 from core.utils.request import get_login_details
 
 
-@authentication_router.post("auth/login", response=LoginResponseSchema)
+@authentication_router.post(
+    "auth/login",
+    response=LoginResponseSchema,
+)
 def login(request: HttpRequest, data: LoginCredentialSchema, response: HttpResponse):
     details = get_login_details(request)
 

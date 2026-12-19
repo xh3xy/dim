@@ -6,7 +6,8 @@ from core.schemas.server import ServerVersionResponseSchema
 
 
 @server_router.get(
-    "server/version", response=ServerVersionResponseSchema, by_alias=True
+    "server/version",
+    response=ServerVersionResponseSchema,
 )
 def get_server_version(request: HttpRequest):
     return ServerVersionResponseSchema.from_semver(SERVER_VERSION)

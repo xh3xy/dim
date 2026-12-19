@@ -1,7 +1,7 @@
 from typing import cast
 
 from django.db import transaction
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpResponse
 
 from core.api.authentication import authentication_router
 from core.enums import ImmichCookie
@@ -9,16 +9,15 @@ from core.models import Session
 from core.repositories.session import get
 from core.schemas.auth import AuthSchema, LogoutResponseSchema
 from core.services.auth import authenticate, get_logout_endpoint
-
-
-class AuthenticatedHttpRequest(HttpRequest):
-    auth: AuthSchema
+from core.types.dim_authenticated_request import DimAuthenticatedRequest
 
 
 @authentication_router.post(
-    "auth/logout", response=LogoutResponseSchema, auth=authenticate()
+    "auth/logout",
+    response=LogoutResponseSchema,
+    auth=authenticate(),
 )
-def logout(request: AuthenticatedHttpRequest, response: HttpResponse):
+def logout(request: DimAuthenticatedRequest, response: HttpResponse):
     auth_type = request.COOKIES.get(ImmichCookie.AUTH_TYPE, "")
     oauth_bearer_token = None
 
