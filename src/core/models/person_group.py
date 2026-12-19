@@ -2,8 +2,8 @@ import uuid
 
 from django.db import models
 
-from src.core.models.cluster_group import ClusterGroup
-from src.core.models.mixins import (
+from core.models.cluster_group import ClusterGroup
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,

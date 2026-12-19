@@ -1,14 +1,14 @@
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
-from src.core.enums import Permission
-from src.core.models.mixins import (
+from core.enums import Permission
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,
     UuidPrimaryMixin,
 )
-from src.core.models.user import User
+from core.models.user import User
 
 
 class ApiKey(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

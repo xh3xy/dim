@@ -2,14 +2,14 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
-from src.core.models.asset import Asset
-from src.core.models.mixins import (
+from core.models.asset import Asset
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,
     UuidPrimaryMixin,
 )
-from src.core.models.user import User
+from core.models.user import User
 
 
 class Stack(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
@@ -27,6 +27,6 @@ class Stack(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
 
 @receiver(post_delete, sender=Stack)
 def stack__delete__create_audit(sender, instance, **kwargs):
-    from src.core.models.stack_audit import StackAudit
+    from core.models.stack_audit import StackAudit
 
     StackAudit.objects.create(stack_id=instance.id, user_id=instance.owner_id)

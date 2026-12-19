@@ -2,8 +2,8 @@ import uuid
 
 from django.db import models
 
-from src.core.models.asset import Asset
-from src.core.models.asset_file import AssetFile
+from core.models.asset import Asset
+from core.models.asset_file import AssetFile
 
 
 class IntegrityReport(models.Model):

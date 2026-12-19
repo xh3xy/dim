@@ -2,9 +2,9 @@ import uuid
 
 from django.db import models
 
-from src.core.enums import AssetFaceSourceType
-from src.core.models.asset import Asset, AssetVisibility
-from src.core.models.mixins import UpdatedAtMixin, UpdateIdMixin
+from core.enums import AssetFaceSourceType
+from core.models.asset import Asset, AssetVisibility
+from core.models.mixins import UpdatedAtMixin, UpdateIdMixin
 
 
 class AssetFace(UpdatedAtMixin, UpdateIdMixin):

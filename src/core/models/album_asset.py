@@ -4,9 +4,9 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
-from src.core.models.album import Album
-from src.core.models.asset import Asset
-from src.core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
+from core.models.album import Album
+from core.models.asset import Asset
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
 
 
 class AlbumAsset(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

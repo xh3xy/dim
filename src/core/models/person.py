@@ -1,9 +1,9 @@
 from django.db import models
 
-from src.core.models.asset_face import AssetFace
-from src.core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
-from src.core.models.person_group import PersonGroup
-from src.core.models.user import User
+from core.models.asset_face import AssetFace
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
+from core.models.person_group import PersonGroup
+from core.models.user import User
 
 # TODO: Check later
 # class CurrentDate(models.Func):

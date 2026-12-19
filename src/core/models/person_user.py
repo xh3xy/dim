@@ -1,7 +1,7 @@
 from django.db import models
 
-from src.core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
-from src.core.models.user import User
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
+from core.models.user import User
 
 
 class PersonUserRole(models.TextChoices):

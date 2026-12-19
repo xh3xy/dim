@@ -3,7 +3,7 @@ import uuid
 
 from django.db import models
 
-from src.core.models.memory import Memory
+from core.models.memory import Memory
 
 
 class MemoryAssetAudit(models.Model):

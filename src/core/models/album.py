@@ -2,9 +2,9 @@ import uuid
 
 from django.db import models
 
-from src.core.enums import AssetOrder
-from src.core.models.asset import Asset
-from src.core.models.mixins import (
+from core.enums import AssetOrder
+from core.models.asset import Asset
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,

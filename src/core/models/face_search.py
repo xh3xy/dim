@@ -1,6 +1,6 @@
 from django.db import models
 
-from src.core.models.asset_face import AssetFace
+from core.models.asset_face import AssetFace
 
 
 class FaceSearch(models.Model):

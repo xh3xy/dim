@@ -1,7 +1,7 @@
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
-from src.core.models.asset import Asset
+from core.models.asset import Asset
 
 
 class AssetKeyframe(models.Model):

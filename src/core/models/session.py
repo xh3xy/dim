@@ -1,12 +1,12 @@
 from django.db import models
 
-from src.core.models.mixins import (
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,
     UuidPrimaryMixin,
 )
-from src.core.models.user import User
+from core.models.user import User
 
 
 class Session(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

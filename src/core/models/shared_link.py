@@ -1,8 +1,8 @@
 from django.db import models
 
-from src.core.models.album import Album
-from src.core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
-from src.core.models.user import User
+from core.models.album import Album
+from core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
+from core.models.user import User
 
 
 class SharedLink(UuidPrimaryMixin, CreatedAtMixin):

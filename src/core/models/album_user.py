@@ -4,10 +4,10 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
-from src.core.enums import AlbumUserRole
-from src.core.models.album import Album, AlbumAudit
-from src.core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
-from src.core.models.user import User
+from core.enums import AlbumUserRole
+from core.models.album import Album, AlbumAudit
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
+from core.models.user import User
 
 
 class AlbumUser(UpdateIdMixin, UpdatedAtMixin, CreatedAtMixin):

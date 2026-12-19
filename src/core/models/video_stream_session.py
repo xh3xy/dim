@@ -1,7 +1,7 @@
 from django.db import models
 
-from src.core.models.asset import Asset
-from src.core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
+from core.models.asset import Asset
+from core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
 
 
 class VideoStreamSession(UuidPrimaryMixin, CreatedAtMixin):

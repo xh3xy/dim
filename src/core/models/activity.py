@@ -1,15 +1,15 @@
 from django.db import models
 from django.db.models import Q
 
-from src.core.models.album_asset import AlbumAsset
-from src.core.models.asset import Asset
-from src.core.models.mixins import (
+from core.models.album_asset import AlbumAsset
+from core.models.asset import Asset
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,
     UuidPrimaryMixin,
 )
-from src.core.models.user import User
+from core.models.user import User
 
 
 class Activity(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

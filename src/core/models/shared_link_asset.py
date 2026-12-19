@@ -1,7 +1,7 @@
 from django.db import models
 
-from src.core.models.asset import Asset
-from src.core.models.shared_link import SharedLink
+from core.models.asset import Asset
+from core.models.shared_link import SharedLink
 
 
 class SharedLinkAsset(models.Model):

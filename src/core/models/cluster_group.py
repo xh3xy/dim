@@ -1,6 +1,6 @@
 from django.db import models
 
-from src.core.models.mixins import (
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,

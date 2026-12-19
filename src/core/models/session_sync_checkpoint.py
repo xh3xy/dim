@@ -1,7 +1,7 @@
 from django.db import models
 
-from src.core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
-from src.core.models.session import Session
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin
+from core.models.session import Session
 
 
 class SessionSyncCheckpoint(CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

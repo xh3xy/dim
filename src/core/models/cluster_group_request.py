@@ -1,8 +1,8 @@
 from django.db import models
 
-from src.core.models.cluster_group import ClusterGroup
-from src.core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
-from src.core.models.user import User
+from core.models.cluster_group import ClusterGroup
+from core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
+from core.models.user import User
 
 
 class ClusterGroupRequest(UuidPrimaryMixin, CreatedAtMixin):

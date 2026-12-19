@@ -1,7 +1,7 @@
 # Auxiliary model: closure-table maintenance data.
 from django.db import models
 
-from src.core.models.tag import Tag
+from core.models.tag import Tag
 
 
 class TagClosure(models.Model):

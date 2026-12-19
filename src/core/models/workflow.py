@@ -1,13 +1,13 @@
 from django.db import models
 
-from src.core.enums import WorkflowTrigger
-from src.core.models.mixins import (
+from core.enums import WorkflowTrigger
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,
     UuidPrimaryMixin,
 )
-from src.core.models.user import User
+from core.models.user import User
 
 
 class Workflow(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):

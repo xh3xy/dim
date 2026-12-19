@@ -3,8 +3,8 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
-from src.core.models.mixins import UpdatedAtMixin, UpdateIdMixin
-from src.core.models.user import User
+from core.models.mixins import UpdatedAtMixin, UpdateIdMixin
+from core.models.user import User
 
 
 # TODO: Better validation?
@@ -28,6 +28,6 @@ class UserMetadata(UpdateIdMixin, UpdatedAtMixin):
 
 @receiver(post_delete, sender=UserMetadata)
 def user_metadata_delete_audit(sender, instance, **kwargs):
-    from src.core.models.user_metadata_audit import UserMetadataAudit
+    from core.models.user_metadata_audit import UserMetadataAudit
 
     UserMetadataAudit.objects.create(user_id=instance.user_id, key=instance.key)

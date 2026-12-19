@@ -1,8 +1,8 @@
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
-from src.core.models.asset import Asset
-from src.core.models.mixins import UpdatedAtMixin, UpdateIdMixin
+from core.models.asset import Asset
+from core.models.mixins import UpdatedAtMixin, UpdateIdMixin
 
 
 class AssetExif(UpdatedAtMixin, UpdateIdMixin):

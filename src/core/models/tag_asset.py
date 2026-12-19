@@ -1,7 +1,7 @@
 from django.db import models
 
-from src.core.models.asset import Asset
-from src.core.models.tag import Tag
+from core.models.asset import Asset
+from core.models.tag import Tag
 
 
 class TagAsset(models.Model):

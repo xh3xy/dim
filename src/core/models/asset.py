@@ -3,8 +3,8 @@ import uuid
 from django.db import models
 from django.db.models import Q
 
-from src.core.enums import AssetStatus, AssetType, AssetVisibility, ChecksumAlgorithm
-from src.core.models.mixins import (
+from core.enums import AssetStatus, AssetType, AssetVisibility, ChecksumAlgorithm
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,

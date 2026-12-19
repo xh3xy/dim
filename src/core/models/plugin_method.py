@@ -2,9 +2,9 @@
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
-from src.core.enums import WorkflowType
-from src.core.models.mixins import UuidPrimaryMixin
-from src.core.models.plugin import Plugin
+from core.enums import WorkflowType
+from core.models.mixins import UuidPrimaryMixin
+from core.models.plugin import Plugin
 
 
 class PluginMethod(UuidPrimaryMixin):

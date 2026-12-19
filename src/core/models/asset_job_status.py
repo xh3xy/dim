@@ -1,6 +1,6 @@
 from django.db import models
 
-from src.core.models.asset import Asset
+from core.models.asset import Asset
 
 
 class AssetJobStatus(models.Model):

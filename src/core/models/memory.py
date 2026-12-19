@@ -2,13 +2,13 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 
-from src.core.models.mixins import (
+from core.models.mixins import (
     CreatedAtMixin,
     UpdatedAtMixin,
     UpdateIdMixin,
     UuidPrimaryMixin,
 )
-from src.core.models.user import User
+from core.models.user import User
 
 
 class Memory(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
@@ -33,6 +33,6 @@ class Memory(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin, UpdateIdMixin):
 
 @receiver(post_delete, sender=Memory)
 def memory__delete__create_audit(sender, instance, **kwargs):
-    from src.core.models.memory_audit import MemoryAudit
+    from core.models.memory_audit import MemoryAudit
 
     MemoryAudit.objects.create(memory_id=instance.id, user_id=instance.owner_id)

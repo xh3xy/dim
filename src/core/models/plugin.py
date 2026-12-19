@@ -1,8 +1,8 @@
 from django.db import models
 from django_pydantic_field import SchemaField
 
-from src.core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UuidPrimaryMixin
-from src.core.schemas.plugin import PluginTemplate
+from core.models.mixins import CreatedAtMixin, UpdatedAtMixin, UuidPrimaryMixin
+from core.schemas.plugin import PluginTemplate
 
 
 class Plugin(UuidPrimaryMixin, CreatedAtMixin, UpdatedAtMixin):

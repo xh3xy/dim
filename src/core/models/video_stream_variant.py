@@ -1,8 +1,8 @@
 from django.db import models
 
-from src.core.enums.db_enums import DBVideoCodec
-from src.core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
-from src.core.models.video_stream_session import VideoStreamSession
+from core.enums.db_enums import DBVideoCodec
+from core.models.mixins import CreatedAtMixin, UuidPrimaryMixin
+from core.models.video_stream_session import VideoStreamSession
 
 
 class VideoStreamVariant(UuidPrimaryMixin, CreatedAtMixin):
