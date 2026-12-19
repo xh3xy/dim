@@ -11,6 +11,7 @@ from .immich_cookie import ImmichCookie
 from .immich_header import ImmichHeader
 from .immich_query import ImmichQuery
 from .permission import Permission
+from .server_feature_level import ServerFeatureLevel
 from .system_metadata_key import SystemMetadataKey
 from .user_avatar_color import UserAvatarColor
 from .user_metadata_key import UserMetadataKey

@@ -458,7 +458,7 @@ Here is a list of what's missing, what works, what is work-in-progress:
 
 
 <details>
-<summary>Server (2/14) (1 WIP/Partially Working)</summary>
+<summary>Server (3/14) (1 WIP/Partially Working)</summary>
 
 | Method | Path | Endpoint Name | State |
 |--------|------|---------------|-------|
@@ -473,7 +473,7 @@ Here is a list of what's missing, what works, what is work-in-progress:
 | GET | /server/ping | pingServer | :green_square: |
 | GET | /server/statistics | getServerStatistics | :red_square: |
 | GET | /server/storage | getStorage | :red_square: |
-| GET | /server/version | getServerVersion | :red_square: |
+| GET | /server/version | getServerVersion | :green_square: |
 | GET | /server/version-check | getVersionCheck | :red_square: |
 | GET | /server/version-history | getVersionHistory | :red_square: |
 

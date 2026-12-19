@@ -1,4 +1,8 @@
+from semver import Version
+
+from core.enums import ServerFeatureLevel
 from core.types.dim_response_schema import DimResponseSchema
+
 
 class ServerAboutResponseSchema(DimResponseSchema):
     version: str
@@ -22,6 +26,30 @@ class ServerAboutResponseSchema(DimResponseSchema):
     third_party_bug_feature_url: str | None = None
     third_party_documentation_url: str | None = None
     third_party_support_url: str | None = None
+
+
+class ServerVersionResponseSchema(DimResponseSchema):
+    major: int  # TODO: Force >0
+    minor: int  # TODO: Force >0
+    patch: int  # TODO: Force >0
+    prerelease: int | None = None  # TODO: Force >0
+    feature_level: int  # TODO: Force >0
+
+    @classmethod
+    def from_semver(cls, version: Version) -> ServerVersionResponseSchema:
+        prerelease = None
+        if version.prerelease is not None:
+            pr_version = version.prerelease.split(".")[-1]
+            if pr_version.isdigit():
+                prerelease = int(pr_version)
+
+        return cls(
+            major=version.major,
+            minor=version.minor,
+            patch=version.patch,
+            prerelease=prerelease,
+            feature_level=max(ServerFeatureLevel),
+        )
 
 
 class ServerApkLinksSchema(DimResponseSchema):
