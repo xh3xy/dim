@@ -6,14 +6,14 @@ from django.utils import timezone
 from loguru import logger
 from ninja.errors import HttpError
 
-from src.core.constants import LOGIN_URL
-from src.core.enums import AuthType, ImmichCookie, ImmichHeader, ImmichQuery, Permission
-from src.core.models import Session, User
-from src.core.repositories.api_key import get_key
-from src.core.repositories.crypto import hash_sha256, random_bytes_as_text
-from src.core.repositories.session import get_by_token
-from src.core.repositories.user import has_admin
-from src.core.schemas.auth import (
+from core.constants import LOGIN_URL
+from core.enums import AuthType, ImmichCookie, ImmichHeader, ImmichQuery, Permission
+from core.models import Session, User
+from core.repositories.api_key import get_key
+from core.repositories.crypto import hash_sha256, random_bytes_as_text
+from core.repositories.session import get_by_token
+from core.repositories.user import has_admin
+from core.schemas.auth import (
     AuthApiKeySchema,
     AuthSchema,
     AuthSessionSchema,
@@ -22,9 +22,9 @@ from src.core.schemas.auth import (
     LoginResponseSchema,
     map_login_response,
 )
-from src.core.utils.access import is_granted
-from src.core.utils.request import get_user_agent_details
-from src.dim.config import config
+from core.utils.access import is_granted
+from core.utils.request import get_user_agent_details
+from dim.config import config
 
 
 def create_login_response(

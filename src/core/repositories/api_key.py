@@ -1,4 +1,4 @@
-from src.core.models import ApiKey
+from core.models import ApiKey
 
 
 def get_key(hashed_token: bytes) -> ApiKey | None:

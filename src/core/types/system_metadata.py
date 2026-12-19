@@ -2,7 +2,7 @@ from datetime import datetime
 
 from ninja import Schema
 
-from src.core.enums import SystemMetadataKey
+from core.enums import SystemMetadataKey
 
 
 class AdminOnboarding(Schema):

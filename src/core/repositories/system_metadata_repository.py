@@ -1,6 +1,6 @@
-from src.core.enums import SystemMetadataKey
-from src.core.models import SystemMetadata
-from src.core.types.system_metadata import SYSTEM_METADATA_MODELS
+from core.enums import SystemMetadataKey
+from core.models import SystemMetadata
+from core.types.system_metadata import SYSTEM_METADATA_MODELS
 
 
 def get(key: SystemMetadataKey):

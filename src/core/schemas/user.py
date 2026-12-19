@@ -2,9 +2,9 @@ from uuid import UUID
 
 from ninja import Schema
 
-from src.core.enums import UserAvatarColor, UserMetadataKey, UserStatus
-from src.core.models import User
-from src.core.utils.validation import utc_datetime
+from core.enums import UserAvatarColor, UserMetadataKey, UserStatus
+from core.models import User
+from core.utils.validation import utc_datetime
 
 
 class UserLicenseSchema(Schema):

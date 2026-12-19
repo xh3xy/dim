@@ -1,13 +1,13 @@
 from django.http import HttpRequest
 
-from src.core.api.server import server_router
-from src.core.constants import SERVER_VERSION
-from src.core.enums import SystemMetadataKey
-from src.core.enums.permission import Permission
-from src.core.repositories.config import get_env
-from src.core.repositories.system_metadata_repository import get as get_metadata
-from src.core.schemas.server import ServerAboutResponseSchema
-from src.core.services.auth import authenticate
+from core.api.server import server_router
+from core.constants import SERVER_VERSION
+from core.enums import SystemMetadataKey
+from core.enums.permission import Permission
+from core.repositories.config import get_env
+from core.repositories.system_metadata_repository import get as get_metadata
+from core.schemas.server import ServerAboutResponseSchema
+from core.services.auth import authenticate
 
 
 @server_router.get(

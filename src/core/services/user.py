@@ -4,8 +4,8 @@ from loguru import logger
 from ninja.errors import HttpError
 from sanitize_filename import sanitize
 
-from src.core.models import ClusterGroup, User
-from src.core.repositories.user import get_by_email, has_admin
+from core.models import ClusterGroup, User
+from core.repositories.user import get_by_email, has_admin
 
 
 def create_user(dto: User) -> User:

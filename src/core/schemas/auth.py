@@ -2,9 +2,9 @@ from uuid import UUID
 
 from ninja import Schema
 
-from src.core.enums import Permission, UserMetadataKey
-from src.core.models import User
-from src.core.schemas.onboarding import OnboardingSchema
+from core.enums import Permission, UserMetadataKey
+from core.models import User
+from core.schemas.onboarding import OnboardingSchema
 
 
 class LogoutResponseSchema(Schema):

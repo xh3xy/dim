@@ -2,7 +2,7 @@ from typing import Any
 
 from ninja import Schema
 
-from src.core.enums.workflow_trigger import WorkflowTrigger
+from core.enums.workflow_trigger import WorkflowTrigger
 
 
 class PluginTemplateStep(Schema):

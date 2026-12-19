@@ -3,12 +3,12 @@ from typing import cast
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse
 
-from src.core.api.authentication import authentication_router
-from src.core.enums import ImmichCookie
-from src.core.models import Session
-from src.core.repositories.session import get
-from src.core.schemas.auth import AuthSchema, LogoutResponseSchema
-from src.core.services.auth import authenticate, get_logout_endpoint
+from core.api.authentication import authentication_router
+from core.enums import ImmichCookie
+from core.models import Session
+from core.repositories.session import get
+from core.schemas.auth import AuthSchema, LogoutResponseSchema
+from core.services.auth import authenticate, get_logout_endpoint
 
 
 class AuthenticatedHttpRequest(HttpRequest):

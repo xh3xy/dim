@@ -1,11 +1,11 @@
 from django.http import HttpRequest
 
-from src.core.api.authentication import authentication_router
-from src.core.models import User
-from src.core.schemas.auth import SignUpSchema
-from src.core.schemas.user import map_admin_user, UserAdminResponseSchema
-from src.core.services.auth import authenticate_setup
-from src.core.services.user import create_user
+from core.api.authentication import authentication_router
+from core.models import User
+from core.schemas.auth import SignUpSchema
+from core.schemas.user import map_admin_user, UserAdminResponseSchema
+from core.services.auth import authenticate_setup
+from core.services.user import create_user
 
 
 @authentication_router.post(

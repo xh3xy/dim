@@ -1,6 +1,6 @@
 from django.urls import path
 
-from src.core.api import api
+from core.api import api
 
 urlpatterns = [
     path("api/", api.urls),

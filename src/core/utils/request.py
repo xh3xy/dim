@@ -5,7 +5,7 @@ from django.http.request import HttpHeaders
 from ipware import get_client_ip
 from ua_parser import parse
 
-from src.core.schemas.auth import LoginDetails
+from core.schemas.auth import LoginDetails
 
 
 def get_app_version_from_ua(ua: str) -> str | None:

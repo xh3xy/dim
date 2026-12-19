@@ -3,12 +3,12 @@ from django.http import HttpRequest, HttpResponse
 from loguru import logger
 from ninja.errors import HttpError
 
-from src.core.api.authentication import authentication_router
-from src.core.enums import AuthType, ImmichCookie
-from src.core.repositories.user import get_by_email
-from src.core.schemas.auth import LoginCredentialSchema, LoginResponseSchema
-from src.core.services.auth import create_login_response
-from src.core.utils.request import get_login_details
+from core.api.authentication import authentication_router
+from core.enums import AuthType, ImmichCookie
+from core.repositories.user import get_by_email
+from core.schemas.auth import LoginCredentialSchema, LoginResponseSchema
+from core.services.auth import create_login_response
+from core.utils.request import get_login_details
 
 
 @authentication_router.post("auth/login", response=LoginResponseSchema)

@@ -1,4 +1,4 @@
-from src.core.enums.permission import Permission
+from core.enums.permission import Permission
 
 
 def is_granted(requested: list[Permission], current: list[Permission]) -> bool:

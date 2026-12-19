@@ -1,5 +1,5 @@
-from src.core.schemas.env import BuildMetadataSchema, EnvData
-from src.dim.config import config
+from core.schemas.env import BuildMetadataSchema, EnvData
+from dim.config import config
 
 
 def get_env() -> EnvData:
